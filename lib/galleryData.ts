@@ -396,11 +396,6 @@ export const galleryCategories: GalleryCategory[] = [
         altKey: "p767",
         productUrl: "https://eshop.marosko.sk/p/767/diamond-burr-set-diamantove-frezky-sada-30ks",
       },
-      {
-        src: "https://eshop.marosko.sk/resize/e/440/440/files/nastroje-do-priamej-brusky/stopky-2-5-mm/839879-pkg1.jpg",
-        altKey: "p856",
-        productUrl: "https://eshop.marosko.sk/p/856/diamond-burr-set-diamantove-frezky-sada-30-ks",
-      },
     ],
   },
   {
