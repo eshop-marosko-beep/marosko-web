@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/navigation";
 import { buildMetadata, excerptForMetaDescription } from "@/lib/seo";
-import { galleryCategories, getCanonicalGalleryPath, getGalleryImage } from "@/lib/galleryData";
+import { galleryCategories, getCanonicalGalleryPath, getEshopCanonicalUrl, getGalleryImage } from "@/lib/galleryData";
 import { routing } from "@/routing";
-import { buildBreadcrumbListSchema, buildProductSchema } from "@/lib/structuredData";
+import { buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import ShareButtons from "@/components/ShareButtons";
 import type { Metadata } from "next";
@@ -44,6 +44,9 @@ export async function generateMetadata({
     locale,
     path: `/galeria/${category}/${image}`,
     canonicalPath: getCanonicalGalleryPath(category, image),
+    // A gallery product page only shows a photo and a sentence; the shop
+    // product page is the one that should rank for the product.
+    canonicalUrl: isProduct ? getEshopCanonicalUrl(found.image, locale) : undefined,
     title: `${title} | Marosko`,
     description: excerptForMetaDescription(description),
     image: found.image.src,
@@ -78,22 +81,10 @@ export default async function GalleryImagePage({
     { name: categoryTitle, path: `/galeria/${category}` },
     { name: title, path: `/galeria/${category}/${image}` },
   ]);
-  const productSchema = isProduct
-    ? buildProductSchema({
-        locale,
-        path: `/galeria/${category}/${image}`,
-        name: title,
-        description: description || undefined,
-        image: img.src,
-        url: img.productUrl,
-        price: img.price,
-      })
-    : null;
 
   return (
     <div className="py-8 max-w-2xl mx-auto">
       <StructuredData data={breadcrumbSchema} />
-      {productSchema && <StructuredData data={productSchema} />}
 
       <Link
         href={`/galeria/${category}`}

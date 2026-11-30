@@ -70,11 +70,16 @@ export function buildMetadata({
   description,
   image = DEFAULT_OG_IMAGE,
   canonicalPath,
+  canonicalUrl,
 }: {
   locale: string;
   path: string;
   /** When the same content lives at several paths, the one search engines should index. */
   canonicalPath?: string;
+  /** Absolute canonical on another domain (e.g. the e-shop product page). It
+   * replaces the self-canonical, and hreflang alternates are left out: they
+   * would point search engines at pages that are themselves not canonical. */
+  canonicalUrl?: string;
   title: string;
   description: string;
   image?: string;
@@ -89,10 +94,7 @@ export function buildMetadata({
     title,
     description,
     metadataBase: new URL(SITE_URL),
-    alternates: {
-      canonical: url,
-      languages,
-    },
+    alternates: canonicalUrl ? { canonical: canonicalUrl } : { canonical: url, languages },
     openGraph: {
       title,
       description,

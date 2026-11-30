@@ -1,5 +1,5 @@
 import { DEFAULT_OG_IMAGE, toAbsoluteImageUrl } from "@/lib/seo";
-import { galleryCategories } from "@/lib/galleryData";
+import { galleryCategories, getEshopCanonicalUrl } from "@/lib/galleryData";
 import { blogPosts } from "@/lib/blogData";
 import { videos, videoThumbnail } from "@/lib/videoData";
 import { kategorieArticles } from "@/lib/kategorieArticles";
@@ -20,8 +20,11 @@ export const imagesByPath: Record<string, string[]> = {
     ])
   ),
   ...Object.fromEntries(
-    galleryCategories.flatMap(({ slug, images }) =>
-      images.map(({ altKey, src }) => [`/galeria/${slug}/${altKey}`, [toAbsoluteImageUrl(src)]])
+    galleryCategories.flatMap(({ slug, images, cardStyle }) =>
+      images
+        // Product pages canonical to the e-shop are left out, as in the main sitemap.
+        .filter((img) => !(cardStyle === "product" && getEshopCanonicalUrl(img, "sk")))
+        .map(({ altKey, src }) => [`/galeria/${slug}/${altKey}`, [toAbsoluteImageUrl(src)]])
     )
   ),
   ...Object.fromEntries(

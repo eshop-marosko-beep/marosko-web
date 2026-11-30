@@ -1,3 +1,5 @@
+import { eshopProductUrls } from "@/lib/eshopProductUrls";
+
 export type GalleryImage = {
   src: string;
   altKey: string;
@@ -936,4 +938,19 @@ export function getCanonicalGalleryPath(categorySlug: string, altKey: string) {
     }
   }
   return `/galeria/${categorySlug}/${altKey}`;
+}
+
+/**
+ * The e-shop product page a gallery product page should declare as its
+ * canonical (cross-domain), in the shop language matching `locale` — or
+ * undefined when the image is not a shop product or the product is no longer
+ * in the shop. EN has no shop version and falls back to SK.
+ */
+export function getEshopCanonicalUrl(image: GalleryImage, locale: string): string | undefined {
+  const id = image.productUrl?.match(/\/p\/(\d+)\//)?.[1];
+  const urls = id ? eshopProductUrls[id] : undefined;
+  if (!urls) return undefined;
+  if (locale === "cz") return urls.cz ?? urls.sk;
+  if (locale === "ro") return urls.ro ?? urls.sk;
+  return urls.sk;
 }

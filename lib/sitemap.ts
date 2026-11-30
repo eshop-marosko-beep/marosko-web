@@ -1,6 +1,6 @@
 import { SITE_URL, alternateLanguageUrls } from "@/lib/seo";
 import { getPathname } from "@/navigation";
-import { galleryCategories, getCanonicalGalleryPath } from "@/lib/galleryData";
+import { galleryCategories, getCanonicalGalleryPath, getEshopCanonicalUrl } from "@/lib/galleryData";
 import { kategorieArticles } from "@/lib/kategorieArticles";
 import { guideArticles } from "@/lib/guideArticles";
 import { blogPosts } from "@/lib/blogData";
@@ -10,8 +10,10 @@ const staticPaths = ["/", "/o-nas", "/kategorie", "/akcie", "/znacky", "/galeria
 /** Every indexable path (locale-independent `href`s) on the site. */
 export function sitemapPaths(): string[] {
   const galleryCategoryPaths = galleryCategories.map(({ slug }) => `/galeria/${slug}`);
-  const galleryImagePaths = galleryCategories.flatMap(({ slug, images }) =>
+  const galleryImagePaths = galleryCategories.flatMap(({ slug, images, cardStyle }) =>
     images
+      // Product pages canonical to the e-shop are not indexable here.
+      .filter((img) => !(cardStyle === "product" && getEshopCanonicalUrl(img, "sk")))
       .map(({ altKey }) => `/galeria/${slug}/${altKey}`)
       // A product listed in two gallery categories is indexed only once.
       .filter((path) => {
