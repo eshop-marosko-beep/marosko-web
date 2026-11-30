@@ -628,8 +628,6 @@ export const eshopProductUrls: Record<string, { sk: string; cz?: string; ro?: st
   },
   "1277": {
     sk: "https://eshop.marosko.sk/p/1277/mini-trojuholnikova-16-mm-frezovacia-stopka-6-4-mm-sct",
-    cz: "https://eshop.marosko.sk/cz/p/1277/x",
-    ro: "https://eshop.marosko.sk/ro/p/1277/x",
   },
   "1284": {
     sk: "https://eshop.marosko.sk/p/1284/nahradne-vymenne-zuby-na-frezovacie-kotuce-manpa",
