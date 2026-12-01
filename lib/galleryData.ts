@@ -1,4 +1,6 @@
 import { eshopProductUrls } from "@/lib/eshopProductUrls";
+import { galleryBodyLocales } from "@/lib/galleryBodies";
+import { routing } from "@/routing";
 
 export type GalleryImage = {
   src: string;
@@ -948,4 +950,21 @@ export function getEshopCanonicalUrl(image: GalleryImage, locale: string): strin
   if (locale === "cz") return urls.cz ?? urls.sk;
   if (locale === "ro") return urls.ro ?? urls.sk;
   return urls.sk;
+}
+
+/**
+ * Locales in which a gallery page (`/galeria/<category>/<altKey>`) is a page
+ * of its own: product pages canonical to the e-shop count only in locales
+ * where they have their own text (lib/galleryBodies.ts). Returns undefined
+ * for paths that are not gallery image pages.
+ */
+export function galleryPathLocales(path: string): string[] | undefined {
+  const m = path.match(/^\/galeria\/([^/]+)\/([^/]+)$/);
+  if (!m) return undefined;
+  const found = getGalleryImage(m[1], m[2]);
+  if (!found) return undefined;
+  if (found.category.cardStyle !== "product" || !getEshopCanonicalUrl(found.image, "sk")) {
+    return [...routing.locales];
+  }
+  return galleryBodyLocales(found.image.productUrl);
 }

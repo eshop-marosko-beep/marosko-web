@@ -24,7 +24,7 @@ export async function GET(request: Request) {
   const host = new URL(SITE_URL).host;
 
   const urlList = routing.locales.flatMap((locale) =>
-    sitemapPaths().map((href) => `${SITE_URL}${getPathname({ locale, href })}`)
+    sitemapPaths(locale).map((href) => `${SITE_URL}${getPathname({ locale, href })}`)
   );
 
   const res = await fetch(INDEXNOW_ENDPOINT, {

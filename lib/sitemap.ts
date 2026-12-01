@@ -1,20 +1,28 @@
 import { SITE_URL, alternateLanguageUrls } from "@/lib/seo";
+import { routing } from "@/routing";
 import { getPathname } from "@/navigation";
-import { galleryCategories, getCanonicalGalleryPath, getEshopCanonicalUrl } from "@/lib/galleryData";
+import { galleryCategories, galleryPathLocales, getCanonicalGalleryPath } from "@/lib/galleryData";
 import { kategorieArticles } from "@/lib/kategorieArticles";
 import { guideArticles } from "@/lib/guideArticles";
 import { blogPosts } from "@/lib/blogData";
 
 const staticPaths = ["/", "/o-nas", "/kategorie", "/akcie", "/znacky", "/galeria", "/navody", "/pozicovna", "/blog", "/obchody", "/kontakt", "/gdpr"];
 
-/** Every indexable path (locale-independent `href`s) on the site. */
-export function sitemapPaths(): string[] {
+/** Locales in which `path` is indexable (all, except gallery product pages
+ * that are canonical to the e-shop in some languages). */
+export function pathLocales(path: string): readonly string[] {
+  return galleryPathLocales(path) ?? routing.locales;
+}
+
+/** Every indexable path (locale-independent `href`s) on the site, for one
+ * locale (default Slovak). */
+export function sitemapPaths(locale: string = routing.defaultLocale): string[] {
   const galleryCategoryPaths = galleryCategories.map(({ slug }) => `/galeria/${slug}`);
-  const galleryImagePaths = galleryCategories.flatMap(({ slug, images, cardStyle }) =>
+  const galleryImagePaths = galleryCategories.flatMap(({ slug, images }) =>
     images
-      // Product pages canonical to the e-shop are not indexable here.
-      .filter((img) => !(cardStyle === "product" && getEshopCanonicalUrl(img, "sk")))
       .map(({ altKey }) => `/galeria/${slug}/${altKey}`)
+      // Product pages canonical to the e-shop (no own text in this language) are not indexable here.
+      .filter((path) => pathLocales(path).includes(locale))
       // A product listed in two gallery categories is indexed only once.
       .filter((path) => {
         const [, , cat, key] = path.split("/");
@@ -48,9 +56,9 @@ function escapeXml(value: string): string {
 /** Sitemap of one language version, with hreflang alternates for each URL. */
 export function localeSitemapResponse(locale: string): Response {
   const lastmod = new Date().toISOString();
-  const urls = sitemapPaths().map((path) => {
+  const urls = sitemapPaths(locale).map((path) => {
     const loc = `${SITE_URL}${getPathname({ locale, href: path })}`;
-    const alternates = Object.entries(alternateLanguageUrls(path))
+    const alternates = Object.entries(alternateLanguageUrls(path, pathLocales(path)))
       .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
       .join("\n");
     return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`;

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL, alternateLanguageUrls } from "@/lib/seo";
 import { getPathname } from "@/navigation";
 import { routing } from "@/routing";
-import { sitemapPaths } from "@/lib/sitemap";
+import { pathLocales, sitemapPaths } from "@/lib/sitemap";
 import { getCatalog } from "@/lib/rental/catalog";
 import { getCustomArticles } from "@/lib/guidesCatalog";
 
@@ -24,13 +24,13 @@ async function rentalToolPaths(): Promise<string[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = [...sitemapPaths(), ...(await rentalToolPaths()), ...(await customArticlePaths())];
+  const extra = [...(await rentalToolPaths()), ...(await customArticlePaths())];
 
   return routing.locales.flatMap((locale) =>
-    paths.map((path) => ({
+    [...sitemapPaths(locale), ...extra].map((path) => ({
       url: `${SITE_URL}${getPathname({ locale, href: path })}`,
       lastModified: new Date(),
-      alternates: { languages: alternateLanguageUrls(path) },
+      alternates: { languages: alternateLanguageUrls(path, pathLocales(path)) },
     }))
   );
 }

@@ -16,11 +16,14 @@ export function toHreflang(locale: string): string {
 
 /** hreflang → absolute URL for every locale version of `href`, plus
  * x-default (the default locale). Shared by page metadata and sitemaps. */
-export function alternateLanguageUrls(href: string): Record<string, string> {
+export function alternateLanguageUrls(href: string, locales?: readonly string[]): Record<string, string> {
+  const included = routing.locales.filter((l) => !locales || locales.includes(l));
   const languages = Object.fromEntries(
-    routing.locales.map((l) => [toHreflang(l), `${SITE_URL}${getPathname({ locale: l, href })}`])
+    included.map((l) => [toHreflang(l), `${SITE_URL}${getPathname({ locale: l, href })}`])
   );
-  languages["x-default"] = `${SITE_URL}${getPathname({ locale: routing.defaultLocale, href })}`;
+  if (included.includes(routing.defaultLocale)) {
+    languages["x-default"] = `${SITE_URL}${getPathname({ locale: routing.defaultLocale, href })}`;
+  }
   return languages;
 }
 
@@ -71,6 +74,7 @@ export function buildMetadata({
   image = DEFAULT_OG_IMAGE,
   canonicalPath,
   canonicalUrl,
+  alternateLocales,
 }: {
   locale: string;
   path: string;
@@ -80,6 +84,8 @@ export function buildMetadata({
    * replaces the self-canonical, and hreflang alternates are left out: they
    * would point search engines at pages that are themselves not canonical. */
   canonicalUrl?: string;
+  /** Only these locale versions exist as pages of their own (hreflang). */
+  alternateLocales?: readonly string[];
   title: string;
   description: string;
   image?: string;
@@ -87,7 +93,7 @@ export function buildMetadata({
   const href = (canonicalPath ?? path) === "" ? "/" : (canonicalPath ?? path);
   title = fitTitle(title);
   const url = `${SITE_URL}${getPathname({ locale, href })}`;
-  const languages = alternateLanguageUrls(href);
+  const languages = alternateLanguageUrls(href, alternateLocales);
   const ogImage = toAbsoluteImageUrl(image);
 
   return {

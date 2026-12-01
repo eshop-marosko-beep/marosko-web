@@ -8,6 +8,8 @@ import { routing } from "@/routing";
 import { buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import ShareButtons from "@/components/ShareButtons";
+import AlsoInShops from "@/components/AlsoInShops";
+import { galleryBodyLocales, getGalleryBody } from "@/lib/galleryBodies";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -44,9 +46,15 @@ export async function generateMetadata({
     locale,
     path: `/galeria/${category}/${image}`,
     canonicalPath: getCanonicalGalleryPath(category, image),
-    // A gallery product page only shows a photo and a sentence; the shop
-    // product page is the one that should rank for the product.
-    canonicalUrl: isProduct ? getEshopCanonicalUrl(found.image, locale) : undefined,
+    // A gallery product page with only a photo and a sentence leaves ranking
+    // to the shop product page; one with its own text (lib/galleryBodies.ts)
+    // in this language is a page of its own.
+    canonicalUrl:
+      isProduct && !getGalleryBody(found.image.productUrl, locale)
+        ? getEshopCanonicalUrl(found.image, locale)
+        : undefined,
+    alternateLocales:
+      isProduct && getEshopCanonicalUrl(found.image, "sk") ? galleryBodyLocales(found.image.productUrl) : undefined,
     title: `${title} | Marosko`,
     description: excerptForMetaDescription(description),
     image: found.image.src,
@@ -74,6 +82,7 @@ export default async function GalleryImagePage({
     ? t(`${galleryCategory.translationKey}.products.${image}.description`)
     : "";
   const categoryTitle = t(`${galleryCategory.translationKey}.title`);
+  const body = isProduct ? getGalleryBody(img.productUrl, locale) : undefined;
 
   const breadcrumbSchema = buildBreadcrumbListSchema(locale, [
     { name: tNav("home"), path: "/" },
@@ -112,6 +121,11 @@ export default async function GalleryImagePage({
         <div className="p-6">
           <h1 className="text-2xl font-bold text-espresso-800 mb-2">{title}</h1>
           {description && <p className="text-gray-600 leading-relaxed mb-4">{description}</p>}
+          {body?.split(/\n\s*\n/).map((paragraph, i) => (
+            <p key={i} className="text-gray-700 leading-relaxed mb-4">
+              {paragraph}
+            </p>
+          ))}
           {img.price && (
             <p className="mb-4">
               <span className="text-lg font-bold text-espresso-800">{img.price}</span>
@@ -130,6 +144,7 @@ export default async function GalleryImagePage({
               {t("productCta")} →
             </a>
           )}
+          <AlsoInShops eshopUrl={img.productUrl} locale={locale} />
           <div className="pt-4 border-t border-amber-100">
             <ShareButtons variant="compact" url={`/galeria/${category}/${image}`} title={title} />
           </div>

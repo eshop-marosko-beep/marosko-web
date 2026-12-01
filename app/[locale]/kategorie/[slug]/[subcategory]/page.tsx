@@ -9,6 +9,7 @@ import { buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import ShareButtons from "@/components/ShareButtons";
 import ZoomableImage from "@/components/ZoomableImage";
+import AlsoInShops from "@/components/AlsoInShops";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -100,8 +101,8 @@ export default async function KategorieSubcategoryDetailPage({
           <h2 className="text-2xl font-bold text-espresso-800 mb-6">{tCommon("productsTitle")}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-10">
             {sub.products.map(({ id, url, image }) => (
+              <div key={id} className="flex flex-col">
               <a
-                key={id}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -120,6 +121,8 @@ export default async function KategorieSubcategoryDetailPage({
                   <p className="text-sm font-semibold text-espresso-800">{t(`products.${id}`)}</p>
                 </div>
               </a>
+              <AlsoInShops eshopUrl={url} locale={locale} compact />
+              </div>
             ))}
           </div>
         </>
