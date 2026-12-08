@@ -10,6 +10,9 @@ import type { Metadata } from "next";
 // re-render at most once a day (matches PROMOS_REVALIDATE_SECONDS).
 export const revalidate = 86400;
 
+/** How many deals this page lists; the rest are in the e-shop sale category. */
+const MAX_PROMOS = 20;
+
 export async function generateMetadata({
   params,
 }: {
@@ -47,7 +50,10 @@ export default async function PromotionsPage({
   const promos = await getEshopPromos(locale);
   const categoryUrl = promos?.categoryUrl ?? getSaleCategoryUrl(locale);
   const featured = promos ? pickFeaturedPromo(promos.products) : undefined;
-  const others = promos?.products.filter((p) => p !== featured) ?? [];
+  // Show 20 deals in total (featured + 19). Listing all ~100 made the page
+  // ~430 KB and raised Vercel origin transfer; the "view all" button below
+  // leads to the full sale category in the e-shop.
+  const others = (promos?.products.filter((p) => p !== featured) ?? []).slice(0, MAX_PROMOS - 1);
   const save = (amount: string) => t("save", { amount: amount.replace(/^[-−]\s*/, "") });
 
   const viewAllButton = (
