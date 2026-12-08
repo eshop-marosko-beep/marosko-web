@@ -96,8 +96,7 @@ export default async function ServicesPage({
   return (
     <div className="py-8 max-w-6xl mx-auto">
       <StructuredData data={breadcrumbSchema} />
-      <h1 className="text-4xl font-bold text-espresso-800 mb-4">{t("title")}</h1>
-      <p className="text-gray-600 text-lg mb-12 max-w-2xl">{t("subtitle")}</p>
+      <h1 className="text-4xl font-bold text-espresso-800 mb-10">{t("title")}</h1>
 
       <h2 className="text-2xl font-bold text-espresso-800 mb-6">{t("servicesHeading")}</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
