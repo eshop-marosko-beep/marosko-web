@@ -31,6 +31,11 @@ export async function generateMetadata({
 
 const VIVIDIUM_URL = "https://vividium.eu/";
 
+// Banners not shown yet. Ahoj financing stays hidden until the mandatory
+// tied-financial-agent information from Ahoj is ready (texts are in messages
+// under shops.ahoj); remove it from this list to publish the banner.
+const HIDDEN_PARTNERS: readonly string[] = ["ahoj"];
+
 function IconBank() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-6 h-6" aria-hidden="true">
@@ -78,7 +83,7 @@ export default async function ServicesPage({
     "rezbarske-naradie": "RezbárskeNáradie.sk",
   };
 
-  const partners = [
+  const allPartners = [
     {
       key: "ahoj",
       icon: <IconBank />,
@@ -89,6 +94,7 @@ export default async function ServicesPage({
     { key: "vividium", icon: <IconGlobe />, href: VIVIDIUM_URL, external: true },
     { key: "einvoice", icon: <IconDocument />, href: "/kontakt", external: false },
   ] as const;
+  const partners = allPartners.filter((partner) => !HIDDEN_PARTNERS.includes(partner.key));
 
   const bannerButton =
     "inline-block bg-amber-600 text-white px-5 py-3 rounded-lg font-semibold hover:bg-amber-700 transition-colors";
@@ -160,7 +166,7 @@ export default async function ServicesPage({
       </div>
 
       <h2 className="text-2xl font-bold text-espresso-800 mb-6">{t("partnersHeading")}</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className={`grid grid-cols-1 gap-6 ${partners.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
         {partners.map((partner) => {
           const cta = `${t(`${partner.key}.cta`)} →`;
           const linkClass =
