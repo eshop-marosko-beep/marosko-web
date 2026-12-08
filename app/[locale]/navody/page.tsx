@@ -9,9 +9,10 @@ import StructuredData from "@/components/StructuredData";
 import ShareButtons from "@/components/ShareButtons";
 import type { Metadata } from "next";
 
-// Videos and articles are edited in the admin panel (KV database) and there is
-// no on-demand revalidation, so always render fresh.
-export const dynamic = "force-dynamic";
+// Videos and articles are edited in the admin panel (KV database). The reads
+// are cached and the admin API expires them on every change, so the page is
+// served from the CDN cache instead of rendered on every request.
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,

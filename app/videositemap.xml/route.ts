@@ -16,6 +16,11 @@ function isoDurationToSeconds(iso: string): number {
   return minutes * 60 + seconds;
 }
 
+// Videos come from the admin panel; the reads are cached and expired on every
+// change, so serve this from the cache (rebuilt at most daily) instead of
+// running a function on every crawler request.
+export const revalidate = 86400;
+
 export async function GET() {
   const videos = (await getGuideVideos()).filter((video) => video.active);
   const urls = routing.locales.flatMap((locale) => {

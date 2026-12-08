@@ -1,10 +1,11 @@
 import { apiError, EMAIL_RE, readJson, str } from "@/lib/rental/api";
 import { createBooking, DATE_RE, getBooking, setBookingPrice, setBookingStatus, toolBookings } from "@/lib/rental/bookings";
-import { deleteCustomTool, getCatalog, getCatalogTool, groupPricing, saveTool, toolLabel } from "@/lib/rental/catalog";
+import { CATALOG_CACHE_TAG, deleteCustomTool, getCatalog, getCatalogTool, groupPricing, saveTool, toolLabel } from "@/lib/rental/catalog";
 import { hashPassword } from "@/lib/rental/crypto";
 import { saveImage } from "@/lib/rental/images";
 import { key, kv } from "@/lib/rental/kv";
-import { deleteArticle, deleteVideo, getCustomArticles, getGuideVideos, saveArticle, saveVideo } from "@/lib/guidesCatalog";
+import { deleteArticle, deleteVideo, getCustomArticles, getGuideVideos, GUIDES_CACHE_TAG, saveArticle, saveVideo } from "@/lib/guidesCatalog";
+import { revalidateTag } from "next/cache";
 import { isPreviewDeployment } from "@/lib/rental/preview";
 import { DEFAULT_GROUP_ID, findGroup, getGroups, sanitizeGroup, saveGroups } from "@/lib/rental/groups";
 import { notifyCustomer } from "@/lib/rental/notify";
@@ -69,7 +70,31 @@ export async function GET() {
   );
 }
 
+/** Admin actions that change content shown on public, cached pages (guides
+ * and their sitemaps, the rental catalog in the sitemap). After a successful
+ * one the cached data is expired at once, so the change shows immediately. */
+const CACHE_TAGS_BY_ACTION: Record<string, string> = {
+  saveVideo: GUIDES_CACHE_TAG,
+  deleteVideo: GUIDES_CACHE_TAG,
+  saveArticle: GUIDES_CACHE_TAG,
+  deleteArticle: GUIDES_CACHE_TAG,
+  saveTool: CATALOG_CACHE_TAG,
+  deleteTool: CATALOG_CACHE_TAG,
+};
+
 export async function POST(request: Request) {
+  const action = await request
+    .clone()
+    .json()
+    .then((body: { action?: unknown }) => (typeof body?.action === "string" ? body.action : undefined))
+    .catch(() => undefined);
+  const response = await handlePost(request);
+  const tag = action ? CACHE_TAGS_BY_ACTION[action] : undefined;
+  if (tag && response.ok) revalidateTag(tag, { expire: 0 });
+  return response;
+}
+
+async function handlePost(request: Request): Promise<Response> {
   const admin = await requireAdmin();
   if (!admin) return apiError("forbidden", 403);
 

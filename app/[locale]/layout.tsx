@@ -19,6 +19,26 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Only these translation namespaces are sent to the browser. Passing the whole
+// messages file (~230 KB per language) embedded it in every page's HTML and
+// RSC payload, which made each page ~300 KB and drove up Vercel Fast Origin
+// Transfer (Dec 2026). Server components read all messages on the server and
+// are not affected. If a "use client" component starts using a new
+// namespace via useTranslations(), add it here.
+const CLIENT_NAMESPACES = [
+  "navigation", // Nav
+  "footer", // Footer, FooterPromos
+  "cookies", // CookieConsent
+  "share", // ShareButtons
+  "chat", // ChatWidget
+  "contact", // ContactForm
+  "home", // ContactForm, ContactSection, Faq, BrandSpotlightTabs
+  "rental", // rental forms, BookingCalendar, LogoutButton
+  "common",
+  "stats",
+  "promotions",
+] as const;
+
 export default async function LocaleLayout({
   children,
   params,
@@ -29,17 +49,20 @@ export default async function LocaleLayout({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  let messages;
+  let messages: Record<string, unknown>;
   try {
     messages = (await import(`../../messages/${locale}.json`)).default;
   } catch {
     notFound();
   }
+  const clientMessages = Object.fromEntries(
+    CLIENT_NAMESPACES.filter((ns) => ns in messages).map((ns) => [ns, messages[ns]])
+  );
 
   return (
     <html lang={locale === "cz" ? "cs" : locale} className="scroll-smooth">
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <div className="min-h-screen bg-cream-50">
             {isPreviewDeployment() && (
               <div className="bg-red-700 text-white text-center text-sm py-2 px-4">

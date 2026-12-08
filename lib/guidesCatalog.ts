@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getJson, kv, siteKey } from "@/lib/rental/kv";
 import { localized, RENTAL_LOCALES, type LocaleText } from "@/lib/rental/catalog";
 import { videos as codeVideos, type Video } from "@/lib/videoData";
@@ -98,9 +99,20 @@ async function strictJson<T>(k: string, fallback: T): Promise<T> {
   return (await getJson<T>(k)) ?? fallback;
 }
 
+/** Cache tag of the admin-edited guides content (videos, articles). The admin
+ * API expires it after every change, so the public pages can be cached (ISR)
+ * instead of rendered and transferred from the origin on every request. */
+export const GUIDES_CACHE_TAG = "guides-content";
+
+/** Public reads: cached for a day, or until the admin changes something. A
+ * failed read throws inside the cache scope, so errors are never cached. */
 async function safeJson<T>(k: string, fallback: T): Promise<T> {
   try {
-    return (await getJson<T>(k)) ?? fallback;
+    const cached = unstable_cache(() => getJson<T>(k), ["guides-kv", k], {
+      tags: [GUIDES_CACHE_TAG],
+      revalidate: 86400,
+    });
+    return (await cached()) ?? fallback;
   } catch (error) {
     // The guides page must not go down with the database; code content still shows.
     console.error("Guides content read failed", error);

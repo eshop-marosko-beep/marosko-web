@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getJson, key, kv } from "@/lib/rental/kv";
 import { rentalTools, type RentalTool } from "@/lib/rental/rentalData";
 import type { CustomerGroup } from "@/lib/rental/groups";
@@ -102,6 +103,19 @@ export async function getCatalog(): Promise<CatalogTool[]> {
     ...custom.map((tool) => ({ ...tool, custom: true })),
   ];
 }
+
+/** Cache tag of the rental catalog; the admin API expires it after every change. */
+export const CATALOG_CACHE_TAG = "rental-catalog";
+
+/** Slugs of active tools, cached for a day or until the admin changes the
+ * catalog. Used by the sitemap so it can stay static (ISR) instead of being
+ * rebuilt and transferred on every crawler request. Throws on read errors so
+ * a failure is never cached. */
+export const getActiveToolSlugs = unstable_cache(
+  async () => (await getCatalog()).filter((tool) => tool.active).map((tool) => tool.slug),
+  ["rental-active-tool-slugs"],
+  { tags: [CATALOG_CACHE_TAG], revalidate: 86400 }
+);
 
 export async function getCatalogTool(slug: string): Promise<CatalogTool | undefined> {
   return (await getCatalog()).find((tool) => tool.slug === slug);

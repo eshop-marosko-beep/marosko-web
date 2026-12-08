@@ -3,11 +3,13 @@ import { SITE_URL, alternateLanguageUrls } from "@/lib/seo";
 import { getPathname } from "@/navigation";
 import { routing } from "@/routing";
 import { pathLocales, sitemapPaths } from "@/lib/sitemap";
-import { getCatalog } from "@/lib/rental/catalog";
+import { getActiveToolSlugs } from "@/lib/rental/catalog";
 import { getCustomArticles } from "@/lib/guidesCatalog";
 
-// Rental tools and guide articles are added in the admin panel, so rebuild the
-// list daily (hourly regeneration cost too many Vercel ISR writes/reads).
+// Rental tools and guide articles are added in the admin panel. Their database
+// reads are cached and expired by the admin API on every change, so the sitemap
+// stays static and is rebuilt at most daily (hourly regeneration cost too many
+// Vercel ISR writes/reads).
 export const revalidate = 86400;
 
 async function customArticlePaths(): Promise<string[]> {
@@ -16,7 +18,7 @@ async function customArticlePaths(): Promise<string[]> {
 
 async function rentalToolPaths(): Promise<string[]> {
   try {
-    return (await getCatalog()).filter((tool) => tool.active).map((tool) => `/pozicovna/${tool.slug}`);
+    return (await getActiveToolSlugs()).map((slug) => `/pozicovna/${slug}`);
   } catch {
     // Without the rental database the rest of the sitemap still works.
     return [];
