@@ -70,7 +70,7 @@ const MAIN_PAGES: { navKey: keyof (typeof skMessages)["navigation"]; path: strin
   { navKey: "gallery", path: "/galeria" },
   { navKey: "videos", path: "/navody" },
   { navKey: "blog", path: "/blog" },
-  { navKey: "shops", path: "/obchody" },
+  { navKey: "shops", path: "/sluzby" },
   { navKey: "about", path: "/o-nas" },
   { navKey: "contact", path: "/kontakt" },
 ];

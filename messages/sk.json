@@ -7,7 +7,7 @@
     "gallery": "Galéria",
     "videos": "Návody",
     "blog": "Blog",
-    "shops": "Naše obchody",
+    "shops": "Služby a spolupráca",
     "contact": "Kontakt",
     "promotions": "Akcie a výpredaje",
     "promotionsShort": "Akcie",
@@ -2688,33 +2688,39 @@
     "secondImageAlt": "{title} – detail produktu"
   },
   "shops": {
-    "title": "Naše obchody",
-    "subtitle": "Rovnaký overený sortiment nájdete na viacerých miestach – vyberte si, kde nakúpite najradšej.",
-    "primaryBadge": "Hlavný obchod",
-    "marosko": {
-      "name": "eshop.marosko.sk",
-      "description": "Náš najväčší a najobľúbenejší obchod, kde nájdete kompletnú ponuku rezbárskeho a drevoobrábacieho náradia na jednom mieste.",
-      "cta": "Prejsť na eshop.marosko.sk"
-    },
-    "vercajch": {
-      "name": "Vercajch.eu",
-      "description": "Ďalšie miesto, kde nakúpite rovnaké značky a náradie – šikovná alternatíva k nášmu hlavnému obchodu.",
-      "cta": "Prejsť na Vercajch.eu"
-    },
-    "rezbarskeNaradie": {
-      "name": "RezbárskeNáradie.sk",
-      "description": "Overený výber toho istého kvalitného náradia, prehľadne spracovaný pre rýchly a jednoduchý nákup.",
-      "cta": "Prejsť na RezbárskeNáradie.sk"
+    "title": "Služby a spolupráca",
+    "subtitle": "Okrem predaja rezbárskeho náradia vám pomôžeme aj s požičaním, financovaním a ďalšími službami – všetko na jednom mieste.",
+    "servicesHeading": "Naše služby",
+    "partnersHeading": "Spolupráca",
+    "eshop": {
+      "title": "Rezbárske a drevoobrábacie náradie",
+      "text": "Frézovacie kotúče, dláta, rašple a elektrické náradie od overených značiek. Na sklade, s odoslaním do 24 hodín.",
+      "cta": "Prejsť do e-shopu",
+      "alsoAt": "Nakúpite aj na:"
     },
     "rental": {
-      "badge": "Novinka",
-      "name": "Požičovňa náradia",
-      "description": "Nechcete hneď kupovať? Požičajte si u nás Manpu, Arbortech Contour Sander alebo tepovač Kärcher. Po registrácii uvidíte ceny a voľné termíny, náradie si vyzdvihnete v sídle spoločnosti vo Vrádišti.",
-      "cta": "Prejsť do požičovne"
+      "title": "Požičovňa náradia",
+      "text": "Nechcete hneď kupovať? Požičajte si rezbárske náradie Manpa a Arbortech alebo tepovač Kärcher na čistenie sedačiek a kobercov. Vyzdvihnutie vo Vrádišti.",
+      "cta": "Pozrieť požičovňu"
+    },
+    "ahoj": {
+      "title": "Úvery a financovanie s Ahoj",
+      "text": "Potrebujete financie na čokoľvek? Ako viazaný finančný agent spoločnosti Ahoj vám pomôžeme vybaviť úver jednoducho a bez zbytočného papierovania.",
+      "cta": "Mám záujem o úver",
+      "disclosure": "Marián s.r.o. koná ako viazaný finančný agent v mene a na účet spoločnosti Ahoj."
+    },
+    "vividium": {
+      "title": "Vividium.eu – partner pre Slovensko",
+      "text": "Bezplatné kalkulačky a 3D nástroje pre dielňu, záhradu a stavbu a databáza remeselníkov. Pre zákazníkov zo Slovenska sme kontaktným partnerom.",
+      "cta": "Prejsť na Vividium.eu"
+    },
+    "einvoice": {
+      "title": "E-faktúra bez starostí",
+      "text": "Pomôžeme vám vybrať vhodného ePoštára a nastaviť posielanie elektronických faktúr.",
+      "cta": "Mám záujem"
     },
     "account": {
-      "name": "Zákaznícky účet",
-      "description": "Prihláste sa do svojho účtu – uvidíte svoje rezervácie v požičovni. Správca sa tu prihlasuje do administrácie webu.",
+      "text": "Máte účet v požičovni? Prihláste sa a uvidíte svoje rezervácie.",
       "cta": "Prihlásiť sa"
     }
   },
@@ -3125,8 +3131,8 @@
       "description": "Novinky, tipy a predstavenie náradia z nášho e-shopu eshop.marosko.sk. Praktické rady pre rezbárov, stolárov aj domácich majstrov."
     },
     "shops": {
-      "title": "Naše obchody | Marosko",
-      "description": "Prehľad našich obchodov s rezbárskym a drevoobrábacím náradím značiek Arbortech, Manpa a Saburrtooth. Vyberte si obchod, ktorý vám vyhovuje najviac."
+      "title": "Služby a spolupráca | Marosko",
+      "description": "Rezbárske náradie v našich e-shopoch, požičovňa náradia a tepovača, financovanie s Ahoj, zastúpenie Vividium.eu pre Slovensko a pomoc s e-faktúrou."
     },
     "contact": {
       "title": "Kontakt – Marián s.r.o., Vrádište | Marosko",

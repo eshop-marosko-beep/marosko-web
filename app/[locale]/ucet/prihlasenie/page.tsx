@@ -31,7 +31,7 @@ export default async function LoginPage({
   const next = safeNextPath((await searchParams).next);
 
   const user = await getCurrentUser();
-  // Already signed in: go on; an admin coming from "Naše obchody" goes to the admin panel.
+  // Already signed in: go on; an admin coming from "Služby a spolupráca" goes to the admin panel.
   if (user) return redirect({ href: user.isAdmin && next === "/ucet" ? "/ucet/admin" : next, locale });
 
   const t = await getTranslations("rental.auth");

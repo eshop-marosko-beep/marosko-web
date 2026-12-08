@@ -7,7 +7,7 @@
     "gallery": "Gallery",
     "videos": "Guides",
     "blog": "Blog",
-    "shops": "Our Shops",
+    "shops": "Services & Partners",
     "contact": "Contact",
     "promotions": "Promotions",
     "promotionsShort": "Deals",
@@ -2688,33 +2688,39 @@
     "secondImageAlt": "{title} – product detail"
   },
   "shops": {
-    "title": "Our Shops",
-    "subtitle": "The same trusted range is available in more than one place – pick whichever shop you prefer.",
-    "primaryBadge": "Main shop",
-    "marosko": {
-      "name": "eshop.marosko.sk",
-      "description": "Our largest and most popular shop, with our complete range of woodcarving and woodworking tools all in one place.",
-      "cta": "Go to eshop.marosko.sk"
-    },
-    "vercajch": {
-      "name": "Vercajch.eu",
-      "description": "Another place to shop the same brands and tools – a handy alternative to our main shop.",
-      "cta": "Go to Vercajch.eu"
-    },
-    "rezbarskeNaradie": {
-      "name": "RezbárskeNáradie.sk",
-      "description": "A trusted selection of the same quality tools, laid out for a quick and simple purchase.",
-      "cta": "Go to RezbárskeNáradie.sk"
+    "title": "Services & Partners",
+    "subtitle": "Besides selling woodcarving tools, we can help you with rentals, financing and more – all in one place.",
+    "servicesHeading": "Our services",
+    "partnersHeading": "Partners",
+    "eshop": {
+      "title": "Woodcarving & woodworking tools",
+      "text": "Milling discs, chisels, rasps and power tools from trusted brands. In stock, dispatched within 24 hours.",
+      "cta": "Go to the e-shop",
+      "alsoAt": "Also available at:"
     },
     "rental": {
-      "badge": "New",
-      "name": "Tool rental",
-      "description": "Not ready to buy yet? Rent a Manpa, an Arbortech Contour Sander or a Kärcher carpet cleaner from us. After registering you will see prices and free dates; tools are collected at our registered office in Vrádište.",
-      "cta": "Go to the rental"
+      "title": "Tool rental",
+      "text": "Not ready to buy? Rent Manpa and Arbortech carving tools or a Kärcher carpet and upholstery cleaner. Pick-up in Vrádište, Slovakia.",
+      "cta": "View the rental"
+    },
+    "ahoj": {
+      "title": "Loans and financing with Ahoj",
+      "text": "Need financing for anything? As a tied financial agent of Ahoj, we help you arrange a loan simply and without unnecessary paperwork. Available to customers in Slovakia.",
+      "cta": "I'm interested in a loan",
+      "disclosure": "Marián s.r.o. acts as a tied financial agent on behalf and for the account of Ahoj."
+    },
+    "vividium": {
+      "title": "Vividium.eu – partner for Slovakia",
+      "text": "Free calculators and 3D tools for the workshop, garden and construction, plus a directory of craftspeople. We are the contact partner for customers from Slovakia.",
+      "cta": "Go to Vividium.eu"
+    },
+    "einvoice": {
+      "title": "Hassle-free e-invoicing",
+      "text": "We help you choose a suitable e-invoice delivery provider (Peppol) and set up sending electronic invoices. For businesses in Slovakia.",
+      "cta": "I'm interested"
     },
     "account": {
-      "name": "Customer account",
-      "description": "Sign in to your account to see your rental bookings. The site administrator signs in here too.",
+      "text": "Have a rental account? Sign in to see your bookings.",
       "cta": "Sign in"
     }
   },
@@ -3125,8 +3131,8 @@
       "description": "News, tips and tool spotlights from our e-shop eshop.marosko.sk. Practical advice for carvers, joiners and DIY enthusiasts alike."
     },
     "shops": {
-      "title": "Our Shops – Where to Buy Our Tools | Marosko",
-      "description": "An overview of our shops for woodcarving and woodworking tools from Arbortech, Manpa, and Saburrtooth. Pick whichever store suits you best."
+      "title": "Services & Partners | Marosko",
+      "description": "Woodcarving tools in our online shops, tool and carpet-cleaner rental, financing with Ahoj, Vividium.eu representation for Slovakia and help with e-invoicing."
     },
     "contact": {
       "title": "Contact – Marián s.r.o., Vrádište, Slovakia | Marosko",

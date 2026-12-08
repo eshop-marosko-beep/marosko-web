@@ -7,7 +7,7 @@
     "gallery": "Galerie",
     "videos": "Ghiduri",
     "blog": "Blog",
-    "shops": "Magazinele noastre",
+    "shops": "Servicii",
     "contact": "Contact",
     "promotions": "Promoții",
     "promotionsShort": "Promoții",
@@ -2688,34 +2688,40 @@
     "secondImageAlt": "{title} – detaliu produs"
   },
   "shops": {
-    "title": "Magazinele noastre",
-    "subtitle": "Aceeași gamă de încredere o găsiți în mai multe locuri – alegeți magazinul care vi se potrivește cel mai bine.",
-    "primaryBadge": "Magazinul principal",
-    "marosko": {
-      "name": "eshop.marosko.sk",
-      "description": "Magazinul nostru cel mai mare și mai popular, cu gama completă de unelte pentru cioplit și prelucrarea lemnului într-un singur loc.",
-      "cta": "Mergeți la eshop.marosko.sk"
-    },
-    "vercajch": {
-      "name": "Vercajch.eu",
-      "description": "Un alt loc de unde puteți cumpăra aceleași mărci și unelte – o alternativă practică la magazinul nostru principal.",
-      "cta": "Mergeți la Vercajch.eu"
-    },
-    "rezbarskeNaradie": {
-      "name": "RezbárskeNáradie.sk",
-      "description": "O selecție de încredere a acelorași unelte de calitate, prezentată clar pentru o cumpărare rapidă și simplă.",
-      "cta": "Mergeți la RezbárskeNáradie.sk"
+    "title": "Servicii și colaborări",
+    "subtitle": "Pe lângă vânzarea de unelte pentru sculptură în lemn, vă ajutăm cu închirieri, finanțare și alte servicii – totul într-un singur loc.",
+    "servicesHeading": "Serviciile noastre",
+    "partnersHeading": "Colaborări",
+    "eshop": {
+      "title": "Unelte pentru sculptură și prelucrarea lemnului",
+      "text": "Discuri de frezat, dălți, raspele și unelte electrice de la mărci verificate. În stoc, expediere în 24 de ore.",
+      "cta": "Mergi la magazin",
+      "alsoAt": "Cumpărați și de pe:"
     },
     "rental": {
-      "badge": "Nou",
-      "name": "Închirieri de scule",
-      "description": "Nu vreți să cumpărați încă? Închiriați de la noi Manpa, Arbortech Contour Sander sau aparatul de curățat prin injecție-extracție Kärcher. După înregistrare vedeți prețurile și perioadele libere; sculele se ridică de la sediul societății din Vrádište.",
-      "cta": "Mergi la închirieri"
+      "title": "Închirieri de unelte",
+      "text": "Nu vreți să cumpărați imediat? Închiriați unelte de sculptură Manpa și Arbortech sau un aparat Kärcher pentru curățarea tapițeriei și covoarelor. Ridicare în Vrádište, Slovacia.",
+      "cta": "Vezi închirierile"
+    },
+    "ahoj": {
+      "title": "Credite și finanțare cu Ahoj",
+      "text": "Aveți nevoie de finanțare pentru orice? Ca agent financiar legat al companiei Ahoj, vă ajutăm să obțineți un credit simplu și fără hârtii inutile. Disponibil pentru clienții din Slovacia.",
+      "cta": "Sunt interesat de un credit",
+      "disclosure": "Marián s.r.o. acționează ca agent financiar legat în numele și pe seama companiei Ahoj."
+    },
+    "vividium": {
+      "title": "Vividium.eu – partener pentru Slovacia",
+      "text": "Calculatoare gratuite și instrumente 3D pentru atelier, grădină și construcții, plus o bază de date cu meșteri. Suntem partenerul de contact pentru clienții din Slovacia.",
+      "cta": "Mergi la Vividium.eu"
+    },
+    "einvoice": {
+      "title": "Facturare electronică fără griji",
+      "text": "Vă ajutăm să alegeți un furnizor potrivit de livrare a facturilor electronice (Peppol) și să configurați trimiterea lor. Pentru firmele din Slovacia.",
+      "cta": "Sunt interesat"
     },
     "account": {
-      "name": "Cont de client",
-      "description": "Conectați-vă la contul dvs. pentru a vedea rezervările de închiriere. Tot aici se conectează și administratorul site-ului.",
-      "cta": "Conectare"
+      "text": "Aveți cont la închirieri? Autentificați-vă pentru a vedea rezervările.",
+      "cta": "Autentificare"
     }
   },
   "contact": {
@@ -3125,8 +3131,8 @@
       "description": "Noutăți, sfaturi și prezentări de unelte din magazinul nostru online eshop.marosko.sk. Sfaturi practice pentru sculptori, tâmplari și pasionați de bricolaj."
     },
     "shops": {
-      "title": "Magazinele noastre | Marosko",
-      "description": "Magazinele noastre cu unelte pentru cioplit și prelucrarea lemnului de la Arbortech, Manpa și Saburrtooth. Alegeți magazinul care vi se potrivește cel mai bine."
+      "title": "Servicii și colaborări | Marosko",
+      "description": "Unelte de sculptură în magazinele noastre online, închiriere de unelte și aparat de curățat tapițerie, finanțare cu Ahoj, reprezentare Vividium.eu pentru Slovacia și ajutor cu facturarea electronică."
     },
     "contact": {
       "title": "Contact – Marián s.r.o., Vrádište, Slovacia | Marosko",

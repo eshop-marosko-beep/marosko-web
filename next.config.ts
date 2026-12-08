@@ -70,6 +70,10 @@ const nextConfig: NextConfig = {
         { source: `/galeria/${cat}/${key}`, destination: `/galeria/${cat}`, permanent: true },
         { source: `/:lang(sk|cz|en|ro)/galeria/${cat}/${key}`, destination: `/:lang/galeria/${cat}`, permanent: true },
       ]),
+      // "Naše obchody" became "Služby a spolupráca" (Dec 2026): keep old links
+      // and search results working.
+      { source: "/obchody", destination: "/sluzby", permanent: true },
+      { source: "/:lang(sk|cz|en|ro)/obchody", destination: "/:lang/sluzby", permanent: true },
       // Legacy Joomla article URL from the site's previous CMS, still indexed
       // by search engines. Redirect it to the current page instead of 404ing.
       {

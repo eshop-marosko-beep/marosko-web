@@ -21,7 +21,7 @@ export default function Nav() {
     { href: "/galeria", label: t("gallery") },
     { href: "/navody", label: t("videos") },
     { href: "/blog", label: t("blog") },
-    { href: "/obchody", label: t("shops") },
+    { href: "/sluzby", label: t("shops") },
     { href: "/kontakt", label: t("contact") },
   ];
 

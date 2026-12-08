@@ -6,7 +6,7 @@ import { kategorieArticles } from "@/lib/kategorieArticles";
 import { guideArticles } from "@/lib/guideArticles";
 import { blogPosts } from "@/lib/blogData";
 
-const staticPaths = ["/", "/o-nas", "/kategorie", "/akcie", "/znacky", "/galeria", "/navody", "/pozicovna", "/blog", "/obchody", "/kontakt", "/gdpr"];
+const staticPaths = ["/", "/o-nas", "/kategorie", "/akcie", "/znacky", "/galeria", "/navody", "/pozicovna", "/blog", "/sluzby", "/kontakt", "/gdpr"];
 
 /** Locales in which `path` is indexable (all, except gallery product pages
  * that are canonical to the e-shop in some languages). */
