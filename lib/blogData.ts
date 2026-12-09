@@ -17,6 +17,13 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "darcek-k-vianociam-pre-rezbara",
+    title: "Darček k Vianociam pre rezbára – čo ho naozaj poteší",
+    url: "https://eshop.marosko.sk/n/darcek-k-vianociam-pre-rezbara",
+    image: "https://eshop.marosko.sk/resize/e/1200/630/files/akcia-/darcek-pre-rezbara-vianoce.jpg",
+    translationKey: "darcekVianoceRezbar",
+  },
+  {
     slug: "stopkove-rasple-saburrtooth-usa-sprievodca",
     title: "Stopkové rašple Saburrtooth USA – sprievodca tvarmi a drsnosťami",
     url: "https://eshop.marosko.sk/n/stopkove-rasple-saburrtooth-usa-sprievodca",
