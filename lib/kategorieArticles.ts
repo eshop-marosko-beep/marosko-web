@@ -887,6 +887,11 @@ export const kategorieArticles: KategorieArticle[] = [
             image: "https://eshop.marosko.sk/resize/e/800/800/files/elektricke-naradie/extol/uhlova-bruska.jpg",
           },
           {
+            id: "p1311",
+            url: "https://eshop.marosko.sk/p/1311/uhlova-bruska-125-mm-s-regulaciou-otacok-850-w",
+            image: "https://eshop.marosko.sk/resize/e/800/800/files/elektricke-naradie/extol/extol.jpg",
+          },
+          {
             id: "p1213",
             url: "https://eshop.marosko.sk/p/1213/aku-priama-bruska-3-6v-li-ion-1300mah-12-dielov",
             image: "https://eshop.marosko.sk/resize/e/800/800/files/elektricke-naradie/extol/aku-priama-bruska.jpg",
