@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 
 // "Služby a spolupráca" (formerly "Naše obchody", /obchody → /sluzby redirect in
 // next.config.ts). Top: the company's own services (e-shops, rental). Bottom:
-// partnerships (Ahoj financing, Vividium.eu, e-invoicing), as uniform smaller
+// partnerships (Ahoj financing, Vividium.eu, e-invoicing via efakturujem.eu), as uniform smaller
 // banners so the different activities read as one offer, not a scattered list.
 
 export async function generateMetadata({
@@ -30,6 +30,7 @@ export async function generateMetadata({
 }
 
 const VIVIDIUM_URL = "https://vividium.eu/";
+const EINVOICE_URL = "https://www.efakturujem.eu/";
 
 // Banners not shown yet. Ahoj financing stays hidden until the mandatory
 // tied-financial-agent information from Ahoj is ready (texts are in messages
@@ -92,7 +93,7 @@ export default async function ServicesPage({
       disclosure: t("ahoj.disclosure"),
     },
     { key: "vividium", icon: <IconGlobe />, href: VIVIDIUM_URL, external: true },
-    { key: "einvoice", icon: <IconDocument />, href: "/kontakt", external: false },
+    { key: "einvoice", icon: <IconDocument />, href: EINVOICE_URL, external: true },
   ] as const;
   const partners = allPartners.filter((partner) => !HIDDEN_PARTNERS.includes(partner.key));
 
