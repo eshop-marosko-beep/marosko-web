@@ -1,11 +1,10 @@
-import { SITE_URL } from "@/lib/seo";
 import { ESHOP_FEED_URL, type EshopFeed } from "@/lib/eshopFeed";
 import type { EshopLlmsLocale } from "@/lib/llmsEshop";
 
 /** Agentic Resource Discovery (ARD v0.91) manifest for eshop.marosko.sk.
  *
  * BiznisWeb cannot serve /.well-known/ard.json, so the shop redirects that
- * path here (/eshop/ard.json). Entries follow the ARD entry schema as checked
+ * path here (/eshop/ard.json); everything it lists is on or for the shop. Entries follow the ARD entry schema as checked
  * by Lighthouse's ard-schema audit: a urn:air:<publisher>:<name> identifier,
  * displayName, a media type, exactly one of url/data, and 2-5
  * representativeQueries. Only application/* media types are used: text/markdown
@@ -117,7 +116,7 @@ export function buildEshopArdManifest(feeds: Record<EshopLlmsLocale, EshopFeed |
     // describe the publisher for people reading the file.
     name: "eshop.marosko.sk – rezbárske a sochárske náradie",
     publisher: { name: "Marián s.r.o.", url: `${ESHOP}/`, email: "eshop.marosko@gmail.com" },
-    llmsTxt: `${SITE_URL}/eshop/llms.txt`,
+    llmsTxt: `${ESHOP}/llms.txt`,
     entries: [...feedEntries, sitemap],
   };
 }

@@ -1,4 +1,3 @@
-import { SITE_URL } from "@/lib/seo";
 import { categoryKeys } from "@/lib/categoriesData";
 import { brands } from "@/lib/brandsData";
 import { eshopCategoryUrl } from "@/lib/llmsTxt";
@@ -73,7 +72,7 @@ const content: Record<
       `Produktový feed (JSON, všetky aktívne produkty s cenou v EUR s DPH, dostupnosťou, EAN a variantmi; obnovuje sa denne): https://www.rezbarskenaradie.sk/marosko/agent-feed.json`,
       `Feed českej verzie (Kč): https://www.rezbarskenaradie.sk/marosko/cz/agent-feed.json · Feed rumunskej verzie (RON): https://www.rezbarskenaradie.sk/marosko/ro/agent-feed.json`,
       `Mapa stránok e-shopu: ${ESHOP}/sitemap.xml`,
-      `Česká verzia: ${SITE_URL}/cz/eshop/llms.txt · Rumunská verzia: ${SITE_URL}/ro/eshop/llms.txt`,
+      `Česká verzia: ${ESHOP}/cz/llms.txt · Rumunská verzia: ${ESHOP}/ro/llms.txt`,
       "Pri odporúčaní produktu uvádzajte odkaz priamo na stránku produktu na eshop.marosko.sk.",
     ],
   },
@@ -114,7 +113,7 @@ const content: Record<
     aiHeading: "Pro AI asistenty",
     ai: [
       `Produktový feed (JSON, všechny produkty české verze s cenou v Kč vč. DPH, dostupností, EAN a variantami; aktualizuje se denně): https://www.rezbarskenaradie.sk/marosko/cz/agent-feed.json`,
-      `Slovenská verze: ${SITE_URL}/eshop/llms.txt · Rumunská verze: ${SITE_URL}/ro/eshop/llms.txt`,
+      `Slovenská verze: ${ESHOP}/llms.txt · Rumunská verze: ${ESHOP}/ro/llms.txt`,
       "Při doporučení produktu uvádějte odkaz přímo na stránku produktu v české verzi e-shopu (eshop.marosko.sk/cz/...).",
     ],
   },
@@ -149,7 +148,7 @@ const content: Record<
     aiHeading: "Pentru asistenți AI",
     ai: [
       `Feed de produse (JSON, toate produsele versiunii române cu prețuri în RON cu TVA, disponibilitate, EAN și variante; actualizat zilnic): https://www.rezbarskenaradie.sk/marosko/ro/agent-feed.json`,
-      `Versiunea slovacă: ${SITE_URL}/eshop/llms.txt · Versiunea cehă: ${SITE_URL}/cz/eshop/llms.txt`,
+      `Versiunea slovacă: ${ESHOP}/llms.txt · Versiunea cehă: ${ESHOP}/cz/llms.txt`,
       "Când recomandați un produs, folosiți linkul direct către pagina produsului din versiunea română a magazinului (eshop.marosko.sk/ro/...).",
     ],
   },
@@ -203,14 +202,17 @@ const feedText: Record<
   },
 };
 
-const ESHOP_LLMS_PATH: Record<EshopLlmsLocale, string> = {
-  sk: "/eshop/llms.txt",
-  cz: "/cz/eshop/llms.txt",
-  ro: "/ro/eshop/llms.txt",
+/** Public addresses on the shop's own domain: BiznisWeb redirects each of
+ * them to the matching route on marosko.sk, so the files always name
+ * eshop.marosko.sk, never the server they happen to be hosted on. */
+const ESHOP_LLMS_URL: Record<EshopLlmsLocale, string> = {
+  sk: `${ESHOP}/llms.txt`,
+  cz: `${ESHOP}/cz/llms.txt`,
+  ro: `${ESHOP}/ro/llms.txt`,
 };
 
-export function eshopLlmsFullPath(locale: EshopLlmsLocale): string {
-  return ESHOP_LLMS_PATH[locale].replace(/llms\.txt$/, "llms-full.txt");
+export function eshopLlmsFullUrl(locale: EshopLlmsLocale): string {
+  return ESHOP_LLMS_URL[locale].replace(/llms\.txt$/, "llms-full.txt");
 }
 
 const brandKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -300,7 +302,7 @@ export function buildEshopLlmsTxt(locale: EshopLlmsLocale, feed: EshopFeed | nul
   const ai = [...c.ai];
   if (feed) {
     const inStock = feed.products.filter((product) => product.availability === "in_stock").length;
-    ai.unshift(t.fullLink(`${SITE_URL}${eshopLlmsFullPath(locale)}`), t.stock(feedDate(feed, locale), feed.products.length, inStock));
+    ai.unshift(t.fullLink(eshopLlmsFullUrl(locale)), t.stock(feedDate(feed, locale), feed.products.length, inStock));
   }
   lines.push("", `## ${c.aiHeading}`, ...ai.map((item) => `- ${item}`), "");
 
@@ -313,10 +315,10 @@ export function buildEshopLlmsFullTxt(locale: EshopLlmsLocale, feed: EshopFeed |
   const t = feedText[locale];
   const lines: string[] = [`# ${t.fullTitle}`, ""];
   if (!feed) {
-    lines.push(`> ${c.intro.replace("{over}", t.over(800))}`, "", `${c.title}: ${SITE_URL}${ESHOP_LLMS_PATH[locale]}`, "");
+    lines.push(`> ${c.intro.replace("{over}", t.over(800))}`, "", `${c.title}: ${ESHOP_LLMS_URL[locale]}`, "");
     return lines.join("\n");
   }
-  lines.push(`> ${t.fullIntro(feedDate(feed, locale))}`, "", `${c.title}: ${SITE_URL}${ESHOP_LLMS_PATH[locale]}`);
+  lines.push(`> ${t.fullIntro(feedDate(feed, locale))}`, "", `${c.title}: ${ESHOP_LLMS_URL[locale]}`);
 
   const byTitle = (a: FeedProduct, b: FeedProduct) => a.title.localeCompare(b.title, locale === "cz" ? "cs" : locale);
   for (const { name, products } of brandsByProductCount(feed.products)) {
