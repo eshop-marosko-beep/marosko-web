@@ -11,7 +11,21 @@
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (standalone || localStorage.getItem(KEY)) return;
 
+  // The cookie dialog (.mainPrivacyModal.active) covers the bottom of the
+  // screen, so the bar waits until the visitor has closed it.
+  function whenCookiesClosed(show) {
+    var open = function () { return document.querySelector('.mainPrivacyModal.active'); };
+    if (!open()) return show();
+    var timer = setInterval(function () {
+      if (!open()) { clearInterval(timer); show(); }
+    }, 500);
+  }
+
   function bar(text, actionLabel, onAction) {
+    whenCookiesClosed(function () { showBar(text, actionLabel, onAction); });
+  }
+
+  function showBar(text, actionLabel, onAction) {
     var el = document.createElement('div');
     el.setAttribute('role', 'dialog');
     el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;display:flex;align-items:center;gap:10px;' +
