@@ -2,15 +2,20 @@ import { SITE_URL } from "@/lib/seo";
 import { categoryKeys } from "@/lib/categoriesData";
 import { brands } from "@/lib/brandsData";
 import { eshopCategoryUrl } from "@/lib/llmsTxt";
+import type { EshopFeed, FeedProduct } from "@/lib/eshopFeed";
 import skMessages from "@/messages/sk.json";
 import czMessages from "@/messages/cz.json";
 import roMessages from "@/messages/ro.json";
 
-/** llms.txt for eshop.marosko.sk, one per shop language (SK/CZ/RO).
+/** llms.txt for eshop.marosko.sk, one per shop language (SK/CZ/RO), plus a
+ * llms-full.txt listing every product.
  *
  * The shop runs on BiznisWeb, which cannot host custom files, so these are
  * served from marosko.sk (/eshop/llms.txt, /cz/eshop/llms.txt,
- * /ro/eshop/llms.txt). Shipping/payment facts mirror the shop's own pages in
+ * /ro/eshop/llms.txt, and llms-full.txt next to each); eshop.marosko.sk/llms.txt
+ * redirects there. The routes rebuild daily from the shop's product feed
+ * (lib/eshopFeed.ts), so the product count, brands and product list follow
+ * the shop; when the feed cannot be read they fall back to the data below. Shipping/payment facts mirror the shop's own pages in
  * each language (verified 2026-10-11, re-checked 2026-11-13 against
  * /mapa-nakup-rezbarskeho-naradia-online-obchod, /cz/doprava-a-doruceni,
  * /cz/platba and /ro/servicii-si-garantii): CZ prices are in CZK, RO in RON. */
@@ -29,7 +34,7 @@ const content: Record<
   sk: {
     title: "eshop.marosko.sk – rezbárske a sochárske náradie",
     intro:
-      "Slovenský e-shop rodinnej firmy Marián s.r.o. s náradím pre rezbárov, sochárov, stolárov a remeselníkov: rašple a frézy Saburrtooth (USA) do uhlovej a priamej brúsky, ramená a kotúče MANPA, stroje a kotúče Arbortech, rezbárske dláta, brúsne výseky na mieru, pozlacovanie, epoxidy a ochranné pomôcky. Vyše 800 produktov, ceny v EUR s DPH. Dodáva na Slovensko, do Česka, Maďarska, Poľska, Rakúska a Rumunska.",
+      "Slovenský e-shop rodinnej firmy Marián s.r.o. s náradím pre rezbárov, sochárov, stolárov a remeselníkov: rašple a frézy Saburrtooth (USA) do uhlovej a priamej brúsky, ramená a kotúče MANPA, stroje a kotúče Arbortech, rezbárske dláta, brúsne výseky na mieru, pozlacovanie, epoxidy a ochranné pomôcky. {over} produktov, ceny v EUR s DPH. Dodáva na Slovensko, do Česka, Maďarska, Poľska, Rakúska a Rumunska.",
     about:
       "V rodine máme rezbára s desaťročiami praxe, preto ponúkame najmä nástroje, ktoré sa v bežnom obchode nedajú kúpiť a v rukách rezbára naozaj fungujú. Poradíme s výberom nástroja pre konkrétnu prácu. Jazykové verzie e-shopu: slovenská (EUR), česká (CZK) a rumunská (RON).",
     sections: [
@@ -150,10 +155,134 @@ const content: Record<
   },
 };
 
-export function buildEshopLlmsTxt(locale: EshopLlmsLocale): string {
+/** Per-language wording for the parts built from the product feed. */
+const feedText: Record<
+  EshopLlmsLocale,
+  {
+    over: (rounded: number) => string;
+    stock: (date: string, total: number, inStock: number) => string;
+    fullLink: (url: string) => string;
+    fullTitle: string;
+    fullIntro: (date: string) => string;
+    noBrand: string;
+    availability: Record<string, string>;
+  }
+> = {
+  sk: {
+    over: (n) => `Vyše ${n}`,
+    stock: (date, total, inStock) =>
+      `Ponuka podľa produktového feedu z ${date}: ${total} produktov, z toho ${inStock} skladom`,
+    fullLink: (url) => `Úplný zoznam všetkých produktov s cenou, dostupnosťou a odkazom: ${url}`,
+    fullTitle: "eshop.marosko.sk – všetky produkty",
+    fullIntro: (date) =>
+      `Úplný zoznam produktov e-shopu eshop.marosko.sk (Marián s.r.o., Slovensko), zoradený podľa značky. Ceny sú konečné vrátane DPH. Stav ponuky k ${date}; aktuálnu cenu a dostupnosť vždy overte na stránke produktu.`,
+    noBrand: "Ostatné",
+    availability: { in_stock: "skladom", backorder: "na objednávku", preorder: "predobjednávka", out_of_stock: "momentálne nedostupné" },
+  },
+  cz: {
+    over: (n) => `Přes ${n}`,
+    stock: (date, total, inStock) =>
+      `Nabídka podle produktového feedu z ${date}: ${total} produktů, z toho ${inStock} skladem`,
+    fullLink: (url) => `Úplný seznam všech produktů s cenou, dostupností a odkazem: ${url}`,
+    fullTitle: "eshop.marosko.sk/cz – všechny produkty",
+    fullIntro: (date) =>
+      `Úplný seznam produktů české verze e-shopu eshop.marosko.sk (Marián s.r.o., Slovensko), seřazený podle značky. Ceny jsou v Kč včetně DPH. Stav nabídky k ${date}; aktuální cenu a dostupnost vždy ověřte na stránce produktu.`,
+    noBrand: "Ostatní",
+    availability: { in_stock: "skladem", backorder: "na objednávku", preorder: "předobjednávka", out_of_stock: "momentálně nedostupné" },
+  },
+  ro: {
+    over: (n) => `Peste ${n}`,
+    stock: (date, total, inStock) =>
+      `Oferta conform feedului de produse din ${date}: ${total} produse, dintre care ${inStock} în stoc`,
+    fullLink: (url) => `Lista completă a tuturor produselor cu preț, disponibilitate și link: ${url}`,
+    fullTitle: "eshop.marosko.sk/ro – toate produsele",
+    fullIntro: (date) =>
+      `Lista completă a produselor din versiunea română a magazinului eshop.marosko.sk (Marián s.r.o., Slovacia), ordonată după marcă. Prețurile sunt în RON cu TVA inclus. Ofertă la data de ${date}; verificați întotdeauna prețul și disponibilitatea actuală pe pagina produsului.`,
+    noBrand: "Altele",
+    availability: { in_stock: "în stoc", backorder: "la comandă", preorder: "precomandă", out_of_stock: "momentan indisponibil" },
+  },
+};
+
+const ESHOP_LLMS_PATH: Record<EshopLlmsLocale, string> = {
+  sk: "/eshop/llms.txt",
+  cz: "/cz/eshop/llms.txt",
+  ro: "/ro/eshop/llms.txt",
+};
+
+export function eshopLlmsFullPath(locale: EshopLlmsLocale): string {
+  return ESHOP_LLMS_PATH[locale].replace(/llms\.txt$/, "llms-full.txt");
+}
+
+const brandKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+const brandDisplayName = new Map(brands.map(({ name }) => [brandKey(name), name]));
+
+/** The feed carries the shop's raw brand spelling ("OREGON", "King Arthur,USA");
+ * use the tidier name from lib/brandsData.ts where there is one. */
+function displayBrand(raw: string | null | undefined): string | null {
+  const name = raw?.trim();
+  if (!name) return null;
+  return brandDisplayName.get(brandKey(name)) ?? name;
+}
+
+function feedDate(feed: EshopFeed, locale: EshopLlmsLocale): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(feed.generatedAt);
+  const date = match ? new Date(Date.UTC(+match[1], +match[2] - 1, +match[3])) : new Date();
+  const [d, m, y] = [date.getUTCDate(), date.getUTCMonth() + 1, date.getUTCFullYear()];
+  return locale === "ro" ? `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}` : `${d}. ${m}. ${y}`;
+}
+
+/** Brands ordered by how many products the shop has from them. */
+function brandsByProductCount(products: FeedProduct[]): { name: string; products: FeedProduct[] }[] {
+  const groups = new Map<string, FeedProduct[]>();
+  for (const product of products) {
+    const name = displayBrand(product.brand);
+    if (!name) continue;
+    groups.set(name, [...(groups.get(name) ?? []), product]);
+  }
+  return [...groups.entries()]
+    .map(([name, list]) => ({ name, products: list }))
+    .sort((a, b) => b.products.length - a.products.length || a.name.localeCompare(b.name));
+}
+
+const CURRENCY_SYMBOL: Record<string, string> = { EUR: "€", CZK: "Kč", RON: "lei" };
+
+function formatPrice(price: FeedProduct["price"]): string | null {
+  const value = Number(price?.value);
+  if (!price || !Number.isFinite(value) || value <= 0) return null;
+  const amount = value.toFixed(2).replace(".", ",");
+  return `${amount} ${CURRENCY_SYMBOL[price.currency] ?? price.currency}`;
+}
+
+/** First sentence-ish of the description, on one line. */
+function shortDescription(text: string | undefined, max = 160): string {
+  const clean = (text ?? "").replace(/\s+/g, " ").replace(/[\[\]]/g, "").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 80 ? lastSpace : max).replace(/[,;:.\-–\s]+$/, "")}…`;
+}
+
+function productLine(product: FeedProduct, locale: EshopLlmsLocale): string {
+  const t = feedText[locale];
+  const price = formatPrice(product.sale_price) ?? formatPrice(product.price);
+  const stock = product.availability ? t.availability[product.availability] ?? product.availability : null;
+  // The shop's delivery text is more precise ("skladom u dodávateľa") but
+  // comes in Slovak in every language's feed, so only the Slovak list uses it.
+  const delivery = locale === "sk" ? product.delivery_time?.trim() : undefined;
+  const availability = delivery && delivery.toLowerCase() !== stock ? delivery : stock;
+  const title = product.title.replace(/[\[\]]/g, "").trim();
+  const facts = [price, availability].filter(Boolean).join(" · ");
+  const description = shortDescription(product.description);
+  return `- [${title}](${product.link})${facts ? ` – ${facts}` : ""}${description ? `: ${description}` : ""}`;
+}
+
+export function buildEshopLlmsTxt(locale: EshopLlmsLocale, feed: EshopFeed | null = null): string {
   const c = content[locale];
+  const t = feedText[locale];
   const { services } = messagesByLocale[locale];
-  const lines: string[] = [`# ${c.title}`, "", `> ${c.intro}`, "", c.about];
+  const rounded = feed ? Math.max(100, Math.floor(feed.products.length / 100) * 100) : 800;
+  const intro = c.intro.replace("{over}", t.over(rounded));
+  const lines: string[] = [`# ${c.title}`, "", `> ${intro}`, "", c.about];
 
   for (const { heading, items } of c.sections) {
     lines.push("", `## ${heading}`, ...items.map((item) => `- ${item}`));
@@ -165,8 +294,38 @@ export function buildEshopLlmsTxt(locale: EshopLlmsLocale): string {
     lines.push(`- [${name}](${eshopCategoryUrl(locale, category)}): ${description}`);
   }
 
-  lines.push("", `## ${c.brandsHeading}`, brands.map(({ name }) => name).join(", "));
-  lines.push("", `## ${c.aiHeading}`, ...c.ai.map((item) => `- ${item}`), "");
+  const brandNames = feed ? brandsByProductCount(feed.products).map(({ name }) => name) : brands.map(({ name }) => name);
+  lines.push("", `## ${c.brandsHeading}`, brandNames.join(", "));
 
+  const ai = [...c.ai];
+  if (feed) {
+    const inStock = feed.products.filter((product) => product.availability === "in_stock").length;
+    ai.unshift(t.fullLink(`${SITE_URL}${eshopLlmsFullPath(locale)}`), t.stock(feedDate(feed, locale), feed.products.length, inStock));
+  }
+  lines.push("", `## ${c.aiHeading}`, ...ai.map((item) => `- ${item}`), "");
+
+  return lines.join("\n");
+}
+
+/** Every product in the feed, grouped by brand, one line each. */
+export function buildEshopLlmsFullTxt(locale: EshopLlmsLocale, feed: EshopFeed | null): string {
+  const c = content[locale];
+  const t = feedText[locale];
+  const lines: string[] = [`# ${t.fullTitle}`, ""];
+  if (!feed) {
+    lines.push(`> ${c.intro.replace("{over}", t.over(800))}`, "", `${c.title}: ${SITE_URL}${ESHOP_LLMS_PATH[locale]}`, "");
+    return lines.join("\n");
+  }
+  lines.push(`> ${t.fullIntro(feedDate(feed, locale))}`, "", `${c.title}: ${SITE_URL}${ESHOP_LLMS_PATH[locale]}`);
+
+  const byTitle = (a: FeedProduct, b: FeedProduct) => a.title.localeCompare(b.title, locale === "cz" ? "cs" : locale);
+  for (const { name, products } of brandsByProductCount(feed.products)) {
+    lines.push("", `## ${name}`, ...[...products].sort(byTitle).map((product) => productLine(product, locale)));
+  }
+  const unbranded = feed.products.filter((product) => !displayBrand(product.brand)).sort(byTitle);
+  if (unbranded.length > 0) {
+    lines.push("", `## ${t.noBrand}`, ...unbranded.map((product) => productLine(product, locale)));
+  }
+  lines.push("");
   return lines.join("\n");
 }
