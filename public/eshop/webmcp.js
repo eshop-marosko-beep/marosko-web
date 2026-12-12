@@ -1,0 +1,110 @@
+/*
+ * WebMCP for eshop.marosko.sk (https://webmachinelearning.github.io/webmcp/).
+ *
+ * Inserted into the shop through BiznisWeb's code insertion as
+ *   <script src="https://www.marosko.sk/eshop/webmcp.js" defer></script>
+ * and served from marosko.sk, so it can change without touching BiznisWeb.
+ *
+ * - Registers one read-only tool, "search_products": an AI agent in the
+ *   browser can search the shop's products and gets titles, prices,
+ *   availability and links (data from the shop's product feed, through
+ *   https://www.marosko.sk/api/eshop-search). It never touches the cart.
+ * - Describes the shop's own search form with the declarative WebMCP
+ *   attributes (toolname, tooldescription, toolparamdescription).
+ *
+ * Browsers without WebMCP ignore all of this.
+ */
+(function () {
+  "use strict";
+
+  var API = "https://www.marosko.sk/api/eshop-search";
+  var path = location.pathname;
+  var lang = /^\/cz(\/|$)/.test(path) ? "cz" : /^\/ro(\/|$)/.test(path) ? "ro" : "sk";
+
+  var text = {
+    sk: {
+      title: "Vyhľadať produkt",
+      description:
+        "Vyhľadá produkty v e-shope eshop.marosko.sk (rezbárske a sochárske náradie: rašple a frézy Saburrtooth, kotúče Arbortech a MANPA, rezbárske dláta, brúsne výseky, nástroje do uhlovej, priamej brúsky a vŕtačky). Vráti názov, cenu v EUR s DPH, dostupnosť, výrobcu a odkaz na stránku produktu.",
+      query: "Čo hľadať, napr. názov produktu, výrobcu alebo použitie (\"rašpľa do uhlovej brúsky\", \"Arbortech\", \"dláto\").",
+      formName: "vyhladavanie-na-stranke",
+      formDescription: "Vyhľadávanie v e-shope eshop.marosko.sk. Otvorí stránku s nájdenými produktmi, kategóriami a značkami.",
+      formWord: "Hľadaný výraz, napr. názov produktu, značka alebo typ nástroja.",
+    },
+    cz: {
+      title: "Vyhledat produkt",
+      description:
+        "Vyhledá produkty v české verzi e-shopu eshop.marosko.sk (řezbářské a sochařské nářadí: rašple a frézy Saburrtooth, kotouče Arbortech a MANPA, řezbářská dláta, brusné výseky). Vrátí název, cenu v Kč s DPH, dostupnost, výrobce a odkaz na produkt.",
+      query: "Co hledat, např. název produktu, výrobce nebo použití (\"rašple do úhlové brusky\", \"Arbortech\").",
+      formName: "vyhledavani-na-strance",
+      formDescription: "Vyhledávání v české verzi e-shopu eshop.marosko.sk. Otevře stránku s nalezenými produkty.",
+      formWord: "Hledaný výraz, např. název produktu, značka nebo typ nástroje.",
+    },
+    ro: {
+      title: "Caută produs",
+      description:
+        "Caută produse în versiunea română a magazinului eshop.marosko.sk (unelte pentru sculptură în lemn: freze și raspe Saburrtooth, discuri Arbortech și MANPA, dălți, smirghel). Returnează denumirea, prețul în RON cu TVA, disponibilitatea, producătorul și linkul produsului.",
+      query: "Ce să caute, de ex. denumirea produsului, producătorul sau utilizarea (\"freză pentru polizor unghiular\", \"Arbortech\").",
+      formName: "cautare-pe-site",
+      formDescription: "Căutare în versiunea română a magazinului eshop.marosko.sk. Deschide pagina cu produsele găsite.",
+      formWord: "Termenul căutat, de ex. denumirea produsului, marca sau tipul uneltei.",
+    },
+  }[lang];
+
+  // Declarative WebMCP: describe the shop's search form.
+  function describeSearchForm() {
+    var form = document.querySelector("form.siteSearchForm");
+    if (!form || form.hasAttribute("toolname")) return;
+    form.setAttribute("toolname", text.formName);
+    form.setAttribute("tooldescription", text.formDescription);
+    var input = form.querySelector('input[name="word"]');
+    if (input) input.setAttribute("toolparamdescription", text.formWord);
+  }
+
+  // Imperative WebMCP: the search_products tool.
+  function registerSearchTool() {
+    var modelContext = document.modelContext || navigator.modelContext;
+    if (!modelContext || typeof modelContext.registerTool !== "function") return;
+
+    var tool = {
+      name: "search_products",
+      title: text.title,
+      description: text.description,
+      inputSchema: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: text.query },
+          inStockOnly: { type: "boolean", description: "Only products in stock. Default false." },
+          limit: { type: "integer", minimum: 1, maximum: 20, description: "Maximum number of results. Default 10." },
+        },
+        required: ["query"],
+      },
+      annotations: { readOnlyHint: true },
+      execute: function (input, options) {
+        var params = new URLSearchParams({ q: String((input && input.query) || ""), lang: lang });
+        if (input && input.limit) params.set("limit", String(input.limit));
+        if (input && input.inStockOnly) params.set("inStock", "1");
+        return fetch(API + "?" + params.toString(), { signal: options && options.signal })
+          .then(function (response) {
+            if (!response.ok) throw new Error("Search failed (HTTP " + response.status + ")");
+            return response.json();
+          });
+      },
+    };
+
+    try {
+      var registered = modelContext.registerTool(tool);
+      if (registered && typeof registered.catch === "function") registered.catch(function () {});
+    } catch (error) {
+      // Already registered, or an older implementation: nothing to do.
+    }
+  }
+
+  function init() {
+    describeSearchForm();
+    registerSearchTool();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
