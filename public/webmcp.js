@@ -17,10 +17,12 @@
 (function () {
   "use strict";
 
-  // Chrome origin trial token for https://www.marosko.sk (feature WebMCP).
-  // Empty until the site is registered at
-  // https://developer.chrome.com/origintrials; tokens are public by design.
-  var ORIGIN_TRIAL_TOKEN = "";
+  // Chrome origin trial token for https://www.marosko.sk (feature WebMCP,
+  // expires 2027-03-30). Turns WebMCP on in regular Chrome for visitors.
+  // Tokens are public by design. Renew it before it expires at
+  // https://developer.chrome.com/origintrials (My Registrations).
+  var ORIGIN_TRIAL_TOKEN =
+    "Ak1RzUDz40pYgfGeoDCHq6kxe4Pmx+KL+LAGek/KiR7lURYOJMNJ+VaRPG42ipVPzwegZPncm6Hi0m2AyGLJ2QAAAABOeyJvcmlnaW4iOiJodHRwczovL3d3dy5tYXJvc2tvLnNrOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDB9";
   if (ORIGIN_TRIAL_TOKEN && location.hostname === "www.marosko.sk") {
     var trial = document.createElement("meta");
     trial.httpEquiv = "origin-trial";
