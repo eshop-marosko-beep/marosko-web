@@ -68,10 +68,12 @@
   function describeSearchForm() {
     var form = document.querySelector("form.siteSearchForm");
     if (!form || form.hasAttribute("toolname")) return;
-    form.setAttribute("toolname", text.formName);
+    // toolname goes last: Chrome registers the form as a tool as soon as it
+    // gets a toolname and reports a missing description if it is not there yet.
     form.setAttribute("tooldescription", text.formDescription);
     var input = form.querySelector('input[name="word"]');
     if (input) input.setAttribute("toolparamdescription", text.formWord);
+    form.setAttribute("toolname", text.formName);
   }
 
   // Imperative WebMCP: the search_products tool.
