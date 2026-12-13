@@ -68,12 +68,18 @@
   function describeSearchForm() {
     var form = document.querySelector("form.siteSearchForm");
     if (!form || form.hasAttribute("toolname")) return;
-    // toolname goes last: Chrome registers the form as a tool as soon as it
-    // gets a toolname and reports a missing description if it is not there yet.
+    // Chrome checks the form on every attribute change and reports whichever
+    // of toolname/tooldescription is still missing, so the attributes are set
+    // while the form is briefly out of the page (the same element goes back,
+    // with its event listeners).
+    var parent = form.parentNode;
+    var next = form.nextSibling;
+    parent.removeChild(form);
     form.setAttribute("tooldescription", text.formDescription);
     var input = form.querySelector('input[name="word"]');
     if (input) input.setAttribute("toolparamdescription", text.formWord);
     form.setAttribute("toolname", text.formName);
+    parent.insertBefore(form, next);
   }
 
   // Imperative WebMCP: the search_products tool.
