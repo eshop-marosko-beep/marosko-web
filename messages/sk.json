@@ -202,7 +202,9 @@
       "sending": "Odosielam...",
       "successMessage": "Ďakujeme, správa bola úspešne odoslaná. Ozveme sa vám čo najskôr.",
       "errorMessage": "Správu sa nepodarilo odoslať. Skúste to prosím neskôr alebo nám napíšte priamo na eshop.marosko@gmail.com.",
-      "note": "Správa sa odošle priamo na eshop.marosko@gmail.com."
+      "note": "Správa sa odošle priamo na eshop.marosko@gmail.com.",
+      "webmcpDescription": "Kontaktný formulár Marián s.r.o. (marosko.sk): pošle otázku alebo správu o rezbárskom náradí, e-shope alebo požičovni. Vyplňte meno, e-mail, prípadne telefón a správu zákazníka; správu odošle zákazník sám tlačidlom. Odpoveď príde na zadaný e-mail.",
+      "webmcpMessage": "Text otázky alebo správy pre predajcu."
     }
   },
   "about": {

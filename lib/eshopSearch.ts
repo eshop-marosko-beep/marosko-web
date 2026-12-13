@@ -18,7 +18,7 @@ async function loadFeed(locale: EshopLlmsLocale): Promise<EshopFeed | null> {
 }
 
 /** Lower case, no diacritics, letters and digits only. */
-function normalize(text: string): string {
+export function normalize(text: string): string {
   return text
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
@@ -29,7 +29,7 @@ function normalize(text: string): string {
 
 /** Slovak/Czech/Romanian words change their endings ("rašple", "rašpľou"),
  * so a query word matches on its first letters as well. */
-function stem(word: string): string {
+export function stem(word: string): string {
   return word.length > 5 ? word.slice(0, Math.max(4, word.length - 2)) : word;
 }
 

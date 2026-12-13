@@ -202,7 +202,9 @@
       "sending": "Se trimite...",
       "successMessage": "Vă mulțumim, mesajul a fost trimis cu succes. Vă vom contacta cât mai curând posibil.",
       "errorMessage": "Mesajul nu a putut fi trimis. Încercați din nou mai târziu sau scrieți-ne direct la eshop.marosko@gmail.com.",
-      "note": "Mesajul este trimis direct la eshop.marosko@gmail.com."
+      "note": "Mesajul este trimis direct la eshop.marosko@gmail.com.",
+      "webmcpDescription": "Formularul de contact Marián s.r.o. (marosko.sk): trimite o întrebare sau un mesaj despre unelte de sculptură, magazin sau închiriere. Completați numele, e-mailul, opțional telefonul și mesajul clientului; clientul îl trimite cu butonul. Răspunsul vine pe e-mailul indicat.",
+      "webmcpMessage": "Întrebarea sau mesajul pentru vânzător."
     }
   },
   "about": {

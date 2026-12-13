@@ -6,6 +6,12 @@ import { getEshopUrl } from "@/lib/eshopUrl";
 
 type Status = "idle" | "sending" | "success" | "error";
 
+/** WebMCP attributes (toolname, tooldescription, toolparamdescription) are not
+ * in React's DOM types yet; React passes them to the element as they are. */
+function webmcp(attributes: Record<string, string>): Record<string, string> {
+  return attributes;
+}
+
 export default function ContactForm({
   title,
   subtitle,
@@ -17,41 +23,59 @@ export default function ContactForm({
   const tContact = useTranslations("contact");
   const locale = useLocale();
   const eshopUrl = getEshopUrl(locale);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = async (e: FormEvent) => {
+  // Values are read from the form itself (not React state), so a form an AI
+  // agent filled in through WebMCP is sent exactly as the visitor sees it.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const field = (key: string) => String(data.get(key) ?? "");
+    const [name, email, phone, message] = ["name", "email", "phone", "message"].map(field);
     setStatus("sending");
     setErrorMessage("");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, message, subject: title, locale }),
-      });
-      const data = await res.json();
+    const sending = (async (): Promise<{ sent: boolean; error?: string }> => {
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, phone, message, subject: title, locale }),
+        });
+        const result = await res.json();
 
-      if (!res.ok || !data.success) {
-        setErrorMessage(typeof data.error === "string" ? data.error : t("errorMessage"));
+        if (!res.ok || !result.success) {
+          const error = typeof result.error === "string" ? result.error : t("errorMessage");
+          setErrorMessage(error);
+          setStatus("error");
+          return { sent: false, error };
+        }
+
+        setStatus("success");
+        return { sent: true };
+      } catch {
+        setErrorMessage(t("errorMessage"));
         setStatus("error");
-        return;
+        return { sent: false, error: t("errorMessage") };
       }
+    })();
 
-      setStatus("success");
-      setName("");
-      setEmail("");
-      setPhone("");
-      setMessage("");
-    } catch {
-      setErrorMessage(t("errorMessage"));
-      setStatus("error");
+    // When the visitor sends a form an AI agent filled in, tell the agent how
+    // it went (WebMCP). respondWith must be called during the event.
+    const submit = e.nativeEvent as SubmitEvent & {
+      agentInvoked?: boolean;
+      respondWith?: (result: Promise<unknown>) => void;
+    };
+    if (submit.agentInvoked && typeof submit.respondWith === "function") {
+      submit.respondWith(sending.then((result) => (result.sent ? { sent: true, message: t("successMessage") } : result)));
     }
+    // Cleared only after the agent has its answer: resetting the form while
+    // the agent waits would cancel its call.
+    sending.then((result) => {
+      if (result.sent) setTimeout(() => form.reset(), 0);
+    });
   };
 
   return (
@@ -63,8 +87,11 @@ export default function ContactForm({
         <p className="text-gray-600 text-lg max-w-2xl mx-auto">{subtitle}</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+        {/* Declarative WebMCP: AI agents in the browser may fill this form in,
+            but without toolautosubmit only the visitor can send it. */}
         <form
           onSubmit={handleSubmit}
+          {...webmcp({ toolname: "contact_form", tooldescription: t("webmcpDescription") })}
           className="bg-white rounded-xl shadow-lg p-6 md:p-8 space-y-4"
         >
           <div>
@@ -74,8 +101,8 @@ export default function ContactForm({
             <input
               type="text"
               required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              name="name"
+              {...webmcp({ toolparamdescription: t("nameLabel") })}
               placeholder={t("namePlaceholder")}
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
@@ -87,8 +114,8 @@ export default function ContactForm({
             <input
               type="email"
               required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              name="email"
+              {...webmcp({ toolparamdescription: t("emailLabel") })}
               placeholder={t("emailPlaceholder")}
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
@@ -99,8 +126,8 @@ export default function ContactForm({
             </label>
             <input
               type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              name="phone"
+              {...webmcp({ toolparamdescription: t("phoneLabel") })}
               placeholder={t("phonePlaceholder")}
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
@@ -112,8 +139,8 @@ export default function ContactForm({
             <textarea
               required
               rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              name="message"
+              {...webmcp({ toolparamdescription: t("webmcpMessage") })}
               placeholder={t("messagePlaceholder")}
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
             />

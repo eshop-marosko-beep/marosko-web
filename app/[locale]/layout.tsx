@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import ChatWidget from '@/components/ChatWidget';
+import Script from 'next/script';
 import ShareButtons from '@/components/ShareButtons';
 import { isPreviewDeployment } from '@/lib/rental/preview';
 import { routing } from '@/routing';
@@ -85,6 +86,8 @@ export default async function LocaleLayout({
             <GoogleAnalytics />
           </div>
         </NextIntlClientProvider>
+        {/* WebMCP tools for AI agents in the browser (public/webmcp.js). */}
+        <Script src="/webmcp.js" strategy="afterInteractive" />
       </body>
     </html>
   );

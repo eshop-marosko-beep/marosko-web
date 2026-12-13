@@ -202,7 +202,9 @@
       "sending": "Sending...",
       "successMessage": "Thank you, your message has been sent. We'll get back to you as soon as possible.",
       "errorMessage": "The message could not be sent. Please try again later or email us directly at eshop.marosko@gmail.com.",
-      "note": "The message is sent directly to eshop.marosko@gmail.com."
+      "note": "The message is sent directly to eshop.marosko@gmail.com.",
+      "webmcpDescription": "Contact form of Marián s.r.o. (marosko.sk): sends a question or message about woodcarving tools, the e-shop or the tool rental. Fill in the customer's name, e-mail, optionally phone, and message; the customer sends it with the button. The reply goes to the given e-mail.",
+      "webmcpMessage": "The question or message for the seller."
     }
   },
   "about": {
