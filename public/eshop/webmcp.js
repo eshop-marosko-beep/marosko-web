@@ -11,6 +11,9 @@
  *   https://www.marosko.sk/api/eshop-search). It never touches the cart.
  * - Describes the shop's own search form with the declarative WebMCP
  *   attributes (toolname, tooldescription, toolparamdescription).
+ * - Describes the contact form ("Rýchly kontakt / Napíšte nám") the same
+ *   way, without toolautosubmit: an agent may fill it in, but the message is
+ *   sent only when the visitor clicks the button.
  *
  * Browsers without WebMCP ignore all of this.
  */
@@ -43,6 +46,9 @@
       formName: "vyhladavanie-na-stranke",
       formDescription: "Vyhľadávanie v e-shope eshop.marosko.sk. Otvorí stránku s nájdenými produktmi, kategóriami a značkami.",
       formWord: "Hľadaný výraz, napr. názov produktu, značka alebo typ nástroja.",
+      contactName: "kontaktny-formular",
+      contactDescription: "Kontaktný formulár e-shopu eshop.marosko.sk: pošle otázku alebo správu predajcovi (Marián s.r.o.). Vyplňte údaje a správu zákazníka; overovací kód z obrázka opíše zákazník sám a správu odošle on tlačidlom. Odpoveď príde na zadaný e-mail.",
+      contactCaptcha: "Overovací kód z obrázka. Vyplní ho zákazník sám.",
     },
     cz: {
       title: "Vyhledat produkt",
@@ -52,6 +58,9 @@
       formName: "vyhledavani-na-strance",
       formDescription: "Vyhledávání v české verzi e-shopu eshop.marosko.sk. Otevře stránku s nalezenými produkty.",
       formWord: "Hledaný výraz, např. název produktu, značka nebo typ nástroje.",
+      contactName: "kontaktni-formular",
+      contactDescription: "Kontaktní formulář e-shopu eshop.marosko.sk: pošle dotaz nebo zprávu prodejci (Marián s.r.o.). Vyplňte údaje a zprávu zákazníka; ověřovací kód z obrázku opíše zákazník sám a zprávu odešle tlačítkem. Odpověď přijde na zadaný e-mail.",
+      contactCaptcha: "Ověřovací kód z obrázku. Vyplní ho zákazník sám.",
     },
     ro: {
       title: "Caută produs",
@@ -61,6 +70,9 @@
       formName: "cautare-pe-site",
       formDescription: "Căutare în versiunea română a magazinului eshop.marosko.sk. Deschide pagina cu produsele găsite.",
       formWord: "Termenul căutat, de ex. denumirea produsului, marca sau tipul uneltei.",
+      contactName: "formular-de-contact",
+      contactDescription: "Formularul de contact al magazinului eshop.marosko.sk: trimite o întrebare sau un mesaj vânzătorului (Marián s.r.o.). Completați datele și mesajul clientului; codul de verificare din imagine îl introduce clientul, care trimite mesajul cu butonul. Răspunsul vine pe e-mailul indicat.",
+      contactCaptcha: "Codul de verificare din imagine. Îl completează clientul.",
     },
   }[lang];
 
@@ -80,6 +92,45 @@
     if (input) input.setAttribute("toolparamdescription", text.formWord);
     form.setAttribute("toolname", text.formName);
     parent.insertBefore(form, next);
+  }
+
+  // Sets WebMCP attributes on a form while it is briefly out of the page (see
+  // describeSearchForm), toolname last.
+  function annotateDetached(form, name, description, fields) {
+    var parent = form.parentNode;
+    var next = form.nextSibling;
+    parent.removeChild(form);
+    form.setAttribute("tooldescription", description);
+    fields(form);
+    form.setAttribute("toolname", name);
+    parent.insertBefore(form, next);
+  }
+
+  // Declarative WebMCP: the contact form(s) built in BiznisWeb (/f/submit/<id>).
+  // No toolautosubmit, so the visitor always sends the message.
+  function describeContactForms() {
+    var forms = document.querySelectorAll('form[action*="/f/submit/"]:not([toolname])');
+    for (var i = 0; i < forms.length; i++) {
+      annotateDetached(
+        forms[i],
+        text.contactName + (i ? "-" + (i + 1) : ""),
+        text.contactDescription,
+        function (form) {
+          var inputs = form.querySelectorAll("input:not([type=hidden]), textarea, select");
+          for (var j = 0; j < inputs.length; j++) {
+            var input = inputs[j];
+            if (input.name === "captcha") {
+              input.setAttribute("toolparamdescription", text.contactCaptcha);
+              continue;
+            }
+            var row = input.closest(".formFieldBRow");
+            var title = row && row.querySelector(".formFieldBTitle");
+            var label = title ? title.textContent.replace(/\*/g, "").replace(/\s+/g, " ").trim() : "";
+            if (label) input.setAttribute("toolparamdescription", label);
+          }
+        }
+      );
+    }
   }
 
   // Imperative WebMCP: the search_products tool.
@@ -123,6 +174,7 @@
 
   function init() {
     describeSearchForm();
+    describeContactForms();
     registerSearchTool();
   }
 
