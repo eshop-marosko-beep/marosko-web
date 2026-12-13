@@ -17,6 +17,19 @@
 (function () {
   "use strict";
 
+  // Chrome origin trial token for https://eshop.marosko.sk (feature WebMCP,
+  // Chrome 149-162, expires 2027-03-30). Turns WebMCP on in regular Chrome
+  // for the shop's visitors. Tokens are public by design. Renew it before it
+  // expires at https://developer.chrome.com/origintrials (My Registrations).
+  var ORIGIN_TRIAL_TOKEN =
+    "AhiTYW46mANDbebuRHAxV8ioqhLi6JZ9NsSexYVSY5SjfWy6i5jFaU0ltY4sZFWHznqjMi/HtW85sVm5seNtoAAAAABQeyJvcmlnaW4iOiJodHRwczovL2VzaG9wLm1hcm9za28uc2s6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=";
+  if (location.hostname === "eshop.marosko.sk") {
+    var trial = document.createElement("meta");
+    trial.httpEquiv = "origin-trial";
+    trial.content = ORIGIN_TRIAL_TOKEN;
+    document.head.appendChild(trial);
+  }
+
   var API = "https://www.marosko.sk/api/eshop-search";
   var path = location.pathname;
   var lang = /^\/cz(\/|$)/.test(path) ? "cz" : /^\/ro(\/|$)/.test(path) ? "ro" : "sk";
