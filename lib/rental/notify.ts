@@ -37,6 +37,16 @@ export async function decisionUrl(origin: string, id: string, action: "confirm" 
   return `${origin}/api/rental/decision?id=${encodeURIComponent(id)}&action=${action}&sig=${encodeURIComponent(sig)}`;
 }
 
+/** Resend reports most failures (wrong sender, restricted key) in the result
+ * instead of throwing; log them so they show up in the Worker logs. */
+async function sendChecked(client: Resend, payload: Parameters<Resend["emails"]["send"]>[0]): Promise<void> {
+  const { error } = await client.emails.send(payload);
+  if (error) {
+    console.error("Resend error:", JSON.stringify(error), "from:", payload.from, "to:", payload.to);
+    throw new Error(`Resend: ${error.message}`);
+  }
+}
+
 function resend(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
   return apiKey ? new Resend(apiKey) : null;
@@ -63,7 +73,7 @@ export async function notifyOwner(booking: Booking, toolLabel: string, origin: s
     ["Poznámka", booking.note || "–"],
   ];
 
-  await client.emails.send({
+  await sendChecked(client, {
     from: OWNER_FROM,
     to: OWNER_EMAIL,
     replyTo: booking.email,
@@ -102,7 +112,7 @@ export async function notifyNewCustomer(
     ["Telefón", user.phone],
     ["Jazyk webu", user.locale],
   ];
-  await client.emails.send({
+  await sendChecked(client, {
     from: OWNER_FROM,
     to: OWNER_EMAIL,
     replyTo: user.email,
@@ -133,7 +143,7 @@ export async function sendPasswordReset(
     return;
   }
   const t = rentalMessages(user.locale).email;
-  await client.emails.send({
+  await sendChecked(client, {
     from,
     to: user.email,
     subject: t.resetSubject,
@@ -156,7 +166,7 @@ export async function notifyCustomer(booking: Booking, toolLabel: string): Promi
   const heading = booking.status === "confirmed" ? t.confirmedHeading : t.declinedHeading;
   const text = booking.status === "confirmed" ? t.confirmedText : t.declinedText;
 
-  await client.emails.send({
+  await sendChecked(client, {
     from: CUSTOMER_FROM,
     to: booking.email,
     replyTo: OWNER_EMAIL,
@@ -185,7 +195,7 @@ export async function sendAdminVerification(
   const client = resend();
   if (!client) throw new Error("Chýba env premenná RESEND_API_KEY");
   const url = await adminVerifyUrl(origin, user.email, nonce);
-  await client.emails.send({
+  await sendChecked(client, {
     from: OWNER_FROM,
     to: user.email,
     subject: "Potvrďte správcovský účet požičovne Marosko",
