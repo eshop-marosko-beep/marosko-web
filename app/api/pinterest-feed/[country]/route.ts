@@ -5,7 +5,7 @@ export const maxDuration = 60;
 // The three feeds are generated once at build time and then served as static
 // files: no Worker CPU per request (each source feed is 3-5 MB of XML, far
 // too much to parse within the Cloudflare free plan's per-request CPU limit).
-// A daily rebuild (Worker cron + deploy hook, see worker.ts) refreshes them,
+// A weekly rebuild (Worker cron + deploy hook, see worker.ts) refreshes them,
 // which meets Pinterest's "update at least every 7 days" rule.
 export const dynamic = "force-static";
 export const revalidate = false;

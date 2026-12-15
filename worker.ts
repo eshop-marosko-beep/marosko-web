@@ -17,22 +17,19 @@ export default {
     return handler.fetch(request, env, ctx);
   },
 
-  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext) {
-    if (controller.cron === "0 3 * * *") {
-      // Daily rebuild through a Workers Builds deploy hook: refreshes the
-      // static promo pages, Heureka reviews and Pinterest feeds from the eshop.
-      if (env.DEPLOY_HOOK_URL) {
-        ctx.waitUntil(
-          fetch(env.DEPLOY_HOOK_URL, { method: "POST" }).then((res) =>
-            console.log(`cron deploy hook -> ${res.status}`)
-          )
-        );
-      }
-      return;
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+    // Weekly rebuild through a Workers Builds deploy hook: refreshes the
+    // static Pinterest feeds, promo pages and Heureka reviews from the eshop.
+    if (env.DEPLOY_HOOK_URL) {
+      ctx.waitUntil(
+        fetch(env.DEPLOY_HOOK_URL, { method: "POST" }).then((res) =>
+          console.log(`cron deploy hook -> ${res.status}`)
+        )
+      );
     }
 
-    // Weekly: run the IndexNow route inside this same Worker, with the
-    // header that Vercel Cron used to send.
+    // Run the IndexNow route inside this same Worker, with the header that
+    // Vercel Cron used to send.
     const headers: Record<string, string> = {};
     if (env.CRON_SECRET) headers.authorization = `Bearer ${env.CRON_SECRET}`;
     const request = new Request("https://www.marosko.sk/api/indexnow", { headers });

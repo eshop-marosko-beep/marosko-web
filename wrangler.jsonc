@@ -19,10 +19,8 @@
   ],
   // next/image optimization and the /tiktok-foto JPEG conversion.
   "images": { "binding": "IMAGES" },
-  // "0 3 * * *": daily rebuild (deploy hook) so promotions, Heureka reviews and
-  //   Pinterest feeds stay fresh, like the daily ISR refresh on Vercel.
-  // "0 5 * * 1": weekly IndexNow ping (replaces the vercel.json cron).
-  "triggers": { "crons": ["0 3 * * *", "0 5 * * 1"] },
+  // Replaces vercel.json "crons": IndexNow ping every Monday 05:00 UTC.
+  "triggers": { "crons": ["0 5 * * 1"] },
   "vars": {
     // The code checks VERCEL_ENV in several places (KV key prefix for the
     // rental data, IndexNow, preview banners). "production" makes the
