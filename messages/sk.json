@@ -3394,7 +3394,8 @@
       "tool_not_allowed": "Toto náradie nie je dostupné pre vašu zákaznícku skupinu.",
       "forbidden": "Na túto akciu nemáte oprávnenie.",
       "not_found": "Záznam sa nenašiel.",
-      "reset_invalid": "Odkaz na obnovu hesla je neplatný alebo už vypršal. Požiadajte o nový."
+      "reset_invalid": "Odkaz na obnovu hesla je neplatný alebo už vypršal. Požiadajte o nový.",
+      "rental_paused": "Požičovňa je do 8. 1. 2027 pozastavená. Nové registrácie a rezervácie neprijímame."
     },
     "email": {
       "confirmedHeading": "Rezervácia potvrdená",
@@ -3407,6 +3408,10 @@
       "resetIgnore": "Ak ste o nové heslo nežiadali, tento e-mail ignorujte – vaše heslo sa nezmení."
     },
     "discountBadge": "Vaša zľava {percent} %",
-    "blockedNote": "Váš účet je pozastavený, rezervácie momentálne nie sú možné. Ak ide o omyl, kontaktujte nás."
+    "blockedNote": "Váš účet je pozastavený, rezervácie momentálne nie sú možné. Ak ide o omyl, kontaktujte nás.",
+    "paused": {
+      "title": "Požičovňa a registrácia sú do 8. 1. 2027 pozastavené",
+      "text": "Cez vianočné sviatky nové registrácie ani rezervácie neprijímame. Od 9. 1. 2027 bude požičovňa opäť v prevádzke. Ak potrebujete niečo súrne, zavolajte nám alebo napíšte cez kontaktný formulár."
+    }
   }
 }

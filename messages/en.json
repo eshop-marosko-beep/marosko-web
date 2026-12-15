@@ -3395,7 +3395,8 @@
       "tool_not_allowed": "This tool isn't available to your customer group.",
       "forbidden": "You don't have permission for this action.",
       "not_found": "Record not found.",
-      "reset_invalid": "This password reset link is invalid or has expired. Please request a new one."
+      "reset_invalid": "This password reset link is invalid or has expired. Please request a new one.",
+      "rental_paused": "The rental is paused until 8 January 2027. We are not accepting new registrations or bookings."
     },
     "email": {
       "confirmedHeading": "Booking confirmed",
@@ -3408,6 +3409,10 @@
       "resetIgnore": "If you didn't ask for a new password, ignore this email – your password will not change."
     },
     "discountBadge": "Your discount: {percent} %",
-    "blockedNote": "Your account is suspended and bookings aren't possible at the moment. If this is a mistake, please contact us."
+    "blockedNote": "Your account is suspended and bookings aren't possible at the moment. If this is a mistake, please contact us.",
+    "paused": {
+      "title": "Rental and registration are paused until 8 January 2027",
+      "text": "Over the Christmas holidays we are not accepting new registrations or bookings. The rental reopens on 9 January 2027. If you need something urgently, call us or write via the contact form."
+    }
   }
 }

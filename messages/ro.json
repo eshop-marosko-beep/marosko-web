@@ -3394,7 +3394,8 @@
       "tool_not_allowed": "Această sculă nu este disponibilă pentru grupul dvs. de clienți.",
       "forbidden": "Nu aveți permisiunea pentru această acțiune.",
       "not_found": "Înregistrarea nu a fost găsită.",
-      "reset_invalid": "Linkul de resetare a parolei este invalid sau a expirat. Solicitați unul nou."
+      "reset_invalid": "Linkul de resetare a parolei este invalid sau a expirat. Solicitați unul nou.",
+      "rental_paused": "Închirierea este suspendată până la 8.01.2027. Nu acceptăm înregistrări sau rezervări noi."
     },
     "email": {
       "confirmedHeading": "Rezervare confirmată",
@@ -3407,6 +3408,10 @@
       "resetIgnore": "Dacă nu ați cerut o parolă nouă, ignorați acest e-mail – parola dvs. nu se schimbă."
     },
     "discountBadge": "Reducerea dvs.: {percent} %",
-    "blockedNote": "Contul dvs. este suspendat, momentan nu se pot face rezervări. Dacă este o greșeală, contactați-ne."
+    "blockedNote": "Contul dvs. este suspendat, momentan nu se pot face rezervări. Dacă este o greșeală, contactați-ne.",
+    "paused": {
+      "title": "Închirierea și înregistrarea sunt suspendate până la 8.01.2027",
+      "text": "În perioada sărbătorilor de Crăciun nu acceptăm înregistrări sau rezervări noi. Închirierea se redeschide pe 9.01.2027. Dacă aveți nevoie urgentă de ceva, sunați-ne sau scrieți-ne prin formularul de contact."
+    }
   }
 }

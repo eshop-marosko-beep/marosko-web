@@ -3,6 +3,7 @@ import { hashPassword } from "@/lib/rental/crypto";
 import { DEFAULT_GROUP_ID } from "@/lib/rental/groups";
 import { key, kv } from "@/lib/rental/kv";
 import { notifyNewCustomer, sendAdminVerification } from "@/lib/rental/notify";
+import { isRentalPaused } from "@/lib/rental/pause";
 import {
   createUser,
   isAdminEmail,
@@ -13,6 +14,8 @@ import {
 } from "@/lib/rental/users";
 
 export async function POST(request: Request) {
+  if (isRentalPaused()) return apiError("rental_paused", 503);
+
   const body = await readJson(request);
   if (!body) return apiError("invalid_request", 400);
 
