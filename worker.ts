@@ -6,7 +6,16 @@ import { default as handler } from "./.open-next/worker.js";
 type Env = { CRON_SECRET?: string };
 
 export default {
-  fetch: handler.fetch,
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    // marosko.sk (without www) -> https://www.marosko.sk, one 301, as on Vercel.
+    const url = new URL(request.url);
+    if (url.hostname === "marosko.sk") {
+      url.hostname = "www.marosko.sk";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+    return handler.fetch(request, env, ctx);
+  },
 
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
     // Run the IndexNow route inside this same Worker, with the header that
