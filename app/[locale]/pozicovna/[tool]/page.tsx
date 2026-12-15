@@ -7,6 +7,8 @@ import { buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import BookingCalendar from "@/components/rental/BookingCalendar";
 import { getRentalContext } from "@/lib/rental/access";
+import { isRentalPaused } from "@/lib/rental/pause";
+import RentalPausedNotice from "@/components/rental/RentalPausedNotice";
 import { eshopUrl, getCatalogTool, localized, toolLabel } from "@/lib/rental/catalog";
 import type { Metadata } from "next";
 
@@ -136,9 +138,13 @@ export default async function RentalToolPage({
           {user?.blocked && (
             <p className="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 mb-4 text-sm">{t("blockedNote")}</p>
           )}
-          <BookingCalendar toolSlug={tool.slug} prices={pricing.prices} deposit={pricing.deposit}
-            signedIn={Boolean(user)} canBook={canBook}
-            initialFrom={dateParam(query.from)} initialTo={dateParam(query.to)} />
+          {isRentalPaused(user?.isAdmin) ? (
+            <RentalPausedNotice className="mb-4" />
+          ) : (
+            <BookingCalendar toolSlug={tool.slug} prices={pricing.prices} deposit={pricing.deposit}
+              signedIn={Boolean(user)} canBook={canBook}
+              initialFrom={dateParam(query.from)} initialTo={dateParam(query.to)} />
+          )}
         </div>
       </div>
     </div>

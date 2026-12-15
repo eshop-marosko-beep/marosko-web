@@ -6,6 +6,8 @@ import { buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import LogoutButton from "@/components/rental/LogoutButton";
 import { getRentalContext } from "@/lib/rental/access";
+import { isRentalPaused } from "@/lib/rental/pause";
+import RentalPausedNotice from "@/components/rental/RentalPausedNotice";
 import { eshopUrl, localized, toolLabel } from "@/lib/rental/catalog";
 import { rentalTools } from "@/lib/rental/rentalData";
 import type { Metadata } from "next";
@@ -40,6 +42,7 @@ export default async function RentalPage({
   const t = await getTranslations("rental");
   const tNav = await getTranslations("navigation");
   const { user, group, tools } = await getRentalContext();
+  const paused = isRentalPaused(user?.isAdmin);
 
   const breadcrumbSchema = buildBreadcrumbListSchema(locale, [
     { name: tNav("home"), path: "/" },
@@ -53,6 +56,8 @@ export default async function RentalPage({
       <h1 className="text-4xl font-bold text-espresso-800 mb-4">{t("title")}</h1>
       <p className="text-gray-600 text-lg mb-4 max-w-2xl">{t("subtitle")}</p>
       <p className="text-gray-600 leading-relaxed mb-8 max-w-2xl">{t("intro")}</p>
+
+      {paused && <RentalPausedNotice />}
 
       {user ? (
         <div className="flex flex-wrap items-center gap-4 bg-white rounded-xl shadow p-4 mb-10">
@@ -68,7 +73,7 @@ export default async function RentalPage({
           )}
           <LogoutButton />
         </div>
-      ) : (
+      ) : paused ? null : (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-10">
           <p className="text-espresso-800 font-semibold mb-4">{t("lockedNote")}</p>
           <div className="flex flex-wrap gap-3">

@@ -4,6 +4,8 @@ import { buildMetadata } from "@/lib/seo";
 import RentalAuthForm from "@/components/rental/RentalAuthForm";
 import { safeNextPath } from "@/lib/rental/next";
 import { getCurrentUser } from "@/lib/rental/users";
+import { isRentalPaused } from "@/lib/rental/pause";
+import RentalPausedNotice from "@/components/rental/RentalPausedNotice";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -37,7 +39,7 @@ export default async function RegisterPage({
     <div className="py-8 max-w-md mx-auto">
       <h1 className="text-3xl font-bold text-espresso-800 mb-2">{t("registerTitle")}</h1>
       <p className="text-gray-600 mb-6">{t("registerSubtitle")}</p>
-      <RentalAuthForm mode="register" next={next} />
+      {isRentalPaused() ? <RentalPausedNotice className="mb-6" /> : <RentalAuthForm mode="register" next={next} />}
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { canUseTool, findGroup, getGroups } from "@/lib/rental/groups";
 import { notifyCustomer, notifyOwner } from "@/lib/rental/notify";
 import { estimatePrice, rentalDays } from "@/lib/rental/rentalData";
 import { getCurrentUser } from "@/lib/rental/users";
+import { isRentalPaused } from "@/lib/rental/pause";
 
 const MAX_DAYS = 30;
 const MAX_DAYS_AHEAD = 180;
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
   const user = await getCurrentUser();
   if (!user) return apiError("not_signed_in", 401);
   if (user.blocked) return apiError("blocked", 403);
+  if (isRentalPaused(user.isAdmin)) return apiError("rental_paused", 503);
 
   const body = await readJson(request);
   if (!body) return apiError("invalid_request", 400);
