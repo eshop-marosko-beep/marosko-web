@@ -2,14 +2,32 @@ import type { NextRequest } from "next/server";
 
 export const maxDuration = 60;
 
+// The three feeds are generated once at build time and then served as static
+// files: no Worker CPU per request (each source feed is 3-5 MB of XML, far
+// too much to parse within the Cloudflare free plan's per-request CPU limit).
+// A weekly rebuild (Worker cron + deploy hook, see worker.ts) refreshes them,
+// which meets Pinterest's "update at least every 7 days" rule.
+export const dynamic = "force-static";
+export const revalidate = false;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(COUNTRIES).map((country) => ({ country }));
+}
+
 /** Each Pinterest catalog feed wraps the matching BiznisWeb Google Shopping
- * feed. The source URL lives in an env variable so it can be changed without
- * a deploy (and so any access token in it stays out of the repo). */
-const COUNTRIES: Record<string, { envVar: string; currency: string }> = {
-  sk: { envVar: "BIZNISWEB_FEED_URL_SK", currency: "EUR" },
-  cz: { envVar: "BIZNISWEB_FEED_URL_CZ", currency: "CZK" },
-  ro: { envVar: "BIZNISWEB_FEED_URL_RO", currency: "RON" },
+ * feed. An env variable can override the source URL; the defaults are the
+ * public BiznisWeb exports, so the build works without any secrets. */
+const COUNTRIES: Record<string, { envVar: string; currency: string; defaultUrl: string }> = {
+  sk: { envVar: "BIZNISWEB_FEED_URL_SK", currency: "EUR", defaultUrl: "https://eshop.marosko.sk/erp/impexp/specialexport/googlenakupy" },
+  cz: { envVar: "BIZNISWEB_FEED_URL_CZ", currency: "CZK", defaultUrl: "https://eshop.marosko.sk/erp/impexp/specialexport/googlenakupy/cz" },
+  ro: { envVar: "BIZNISWEB_FEED_URL_RO", currency: "RON", defaultUrl: "https://eshop.marosko.sk/erp/impexp/specialexport/googlenakupy/ro" },
 };
+
+function sourceUrlFor(country: string): string | undefined {
+  const config = COUNTRIES[country];
+  return config ? process.env[config.envVar] || config.defaultUrl : undefined;
+}
 
 /** Fields passed through to Pinterest. Anything else in the source feed
  * (shipping rules, custom labels, ...) is dropped. */
@@ -185,11 +203,11 @@ function toPinterestItem({ fields, extraImages }: ParsedItem, currency: string):
  * products, which Pinterest flags as limiting visibility. Product ids are shared
  * across the language versions, so borrow the numeric category from the SK feed. */
 async function fillCategoriesFromSk(country: string, items: ParsedItem[]): Promise<void> {
-  const skUrl = process.env[COUNTRIES.sk.envVar];
+  const skUrl = sourceUrlFor("sk");
   if (country === "sk" || !skUrl) return;
   if (items.every(({ fields }) => /^\d+$/.test(fields.google_product_category ?? ""))) return;
 
-  const sk = await fetch(skUrl, { cache: "no-store" }).catch(() => undefined);
+  const sk = await fetch(skUrl, { cache: "force-cache" }).catch(() => undefined);
   if (!sk?.ok) return;
   const skCategories = new Map(
     parseFeed(await sk.text())
@@ -209,12 +227,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (!config) {
     return new Response(`Neznáma krajina "${country}". Použi sk, cz alebo ro.`, { status: 404 });
   }
-  const sourceUrl = process.env[config.envVar];
+  const sourceUrl = sourceUrlFor(country.toLowerCase());
   if (!sourceUrl) {
     return new Response(`Chýba env premenná ${config.envVar}`, { status: 500 });
   }
 
-  const source = await fetch(sourceUrl, { cache: "no-store" });
+  const source = await fetch(sourceUrl, { cache: "force-cache" });
   if (!source.ok) {
     return new Response(`Zdrojový feed vrátil HTTP ${source.status}`, { status: 502 });
   }
