@@ -150,22 +150,7 @@
       "ratingLabel": "Evaluare {rating} din 5 stele",
       "sourceNote": "Recenziile provin de la clienți verificați prin serviciul Heureka Verificat de clienți.",
       "prevReviews": "Recenzii anterioare",
-      "nextReviews": "Recenzii următoare",
-      "review1": {
-        "name": "Peter Novák",
-        "role": "Service auto Novák",
-        "text": "Colaborăm cu Maroško de ani de zile. Au mereu stoc disponibil și ne ajută să alegem uneltele potrivite."
-      },
-      "review2": {
-        "name": "Jana Kováčová",
-        "role": "Pasionată de bricolaj",
-        "text": "Atitudine prietenoasă și unelte de calitate la prețuri corecte. Comanda mi-a ajuns acasă chiar a doua zi."
-      },
-      "review3": {
-        "name": "Milan Horváth",
-        "role": "Tâmplărie Horváth",
-        "text": "Folosim zilnic discurile de frezat de la Maroško - rezistă mult timp și au o calitate constantă."
-      }
+      "nextReviews": "Recenzii următoare"
     },
     "faq": {
       "title": "Întrebări frecvente",

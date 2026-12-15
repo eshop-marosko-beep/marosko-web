@@ -150,22 +150,7 @@
       "ratingLabel": "Rating {rating} out of 5 stars",
       "sourceNote": "Reviews come from customers verified through the Heureka Verified by Customers service.",
       "prevReviews": "Previous reviews",
-      "nextReviews": "Next reviews",
-      "review1": {
-        "name": "Peter Novák",
-        "role": "Novák Auto Service",
-        "text": "We've been working with Maroško for years. They always have stock available and help us choose the right tools."
-      },
-      "review2": {
-        "name": "Jana Kováčová",
-        "role": "DIY enthusiast",
-        "text": "Friendly service and quality tools at fair prices. My order arrived at home the very next day."
-      },
-      "review3": {
-        "name": "Milan Horváth",
-        "role": "Horváth Carpentry",
-        "text": "We use Maroško's milling discs every day - they last long and offer consistent quality."
-      }
+      "nextReviews": "Next reviews"
     },
     "faq": {
       "title": "Frequently asked questions",

@@ -150,22 +150,7 @@
       "ratingLabel": "Hodnotenie {rating} z 5 hviezdičiek",
       "sourceNote": "Recenzie pochádzajú od zákazníkov overených prostredníctvom služby Heureka Overené zákazníkmi.",
       "prevReviews": "Predchádzajúce recenzie",
-      "nextReviews": "Ďalšie recenzie",
-      "review1": {
-        "name": "Peter Novák",
-        "role": "Autoservis Novák",
-        "text": "S Maroškom spolupracujeme už roky. Vždy majú tovar skladom a poradia s výberom správneho náradia."
-      },
-      "review2": {
-        "name": "Jana Kováčová",
-        "role": "Domáca majsterka",
-        "text": "Príjemný prístup a kvalitné náradie za rozumné ceny. Objednávku som mala doma už na druhý deň."
-      },
-      "review3": {
-        "name": "Milan Horváth",
-        "role": "Stolárstvo Horváth",
-        "text": "Frézovacie kotúče od Maroška používame denne, vydržia dlho a majú stabilnú kvalitu."
-      }
+      "nextReviews": "Ďalšie recenzie"
     },
     "faq": {
       "title": "Časté otázky",
