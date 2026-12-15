@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "marosko-web",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference, used by OpenNext to revalidate ISR pages.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "marosko-web" }
+  ],
+  // No ids: wrangler creates the namespaces on the first deploy.
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV" },
+    { "binding": "NEXT_TAG_CACHE_KV" }
+  ],
+  // next/image optimization and the /tiktok-foto JPEG conversion.
+  "images": { "binding": "IMAGES" },
+  // Replaces vercel.json "crons": IndexNow ping every Monday 05:00 UTC.
+  "triggers": { "crons": ["0 5 * * 1"] },
+  "vars": {
+    // The code checks VERCEL_ENV in several places (KV key prefix for the
+    // rental data, IndexNow, preview banners). "production" makes the
+    // Worker read and write the same live data as the Vercel site.
+    "VERCEL_ENV": "production"
+  },
+  "observability": { "enabled": true }
+}

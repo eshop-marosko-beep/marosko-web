@@ -1,4 +1,4 @@
-import sharp from "sharp";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /* Eshop product photos served from www.marosko.sk, the domain verified in
  * the TikTok app, so TikTok can pull them for photo posts.
@@ -37,17 +37,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   }
 
   try {
-    const jpeg = await sharp(Buffer.from(await res.arrayBuffer()))
-      .rotate()
-      .resize(MAX_SIDE, MAX_SIDE, { fit: "inside", withoutEnlargement: true })
-      .flatten({ background: "#ffffff" })
-      .jpeg({ quality: 90 })
-      .toBuffer();
-    return new Response(new Uint8Array(jpeg), {
+    // Cloudflare Images binding (replaces sharp, which cannot run on Workers):
+    // EXIF orientation is applied automatically, "scale-down" never enlarges.
+    const { env } = getCloudflareContext();
+    const result = await env.IMAGES!.input(res.body!)
+      .transform({ width: MAX_SIDE, height: MAX_SIDE, fit: "scale-down" })
+      .output({ format: "image/jpeg", quality: 90, background: "#ffffff" });
+    return new Response(result.image(), {
       headers: {
         "Content-Type": "image/jpeg",
-        // Converting with sharp costs Vercel CPU, so let the CDN keep each photo
-        // for 30 days (eshop photo paths do not change once uploaded).
+        // Converting costs Images transformations, so let the CDN keep each
+        // photo for 30 days (eshop photo paths do not change once uploaded).
         "Cache-Control": "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=604800",
       },
     });

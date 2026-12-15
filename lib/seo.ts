@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getPathname } from "@/navigation";
 import { routing } from "@/routing";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://marosko-web.vercel.app";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.marosko.sk";
 export const DEFAULT_OG_IMAGE = "/gallery/frezovaci-kotuc-detail-rezbarska-praca-og.jpg";
 
 /** Maps internal locale/URL-prefix codes to valid ISO 639-1 hreflang values.
