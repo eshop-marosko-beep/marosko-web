@@ -14,7 +14,7 @@ Vetva `cloudflare` beží na Cloudflare Workers cez adaptér OpenNext (`@opennex
 
 - Repozitár: `eshop-marosko-beep/marosko-web`, vetva `cloudflare`
 - Build command: `npx opennextjs-cloudflare build`
-- Deploy command: `npx wrangler deploy`
+- Deploy command: `npm run cf-deploy` (najprv obyčajný `wrangler deploy`, ktorý vytvorí KV úložiská, potom `opennextjs-cloudflare deploy`, ktorý naplní cache)
 - Build variables: `NEXT_PUBLIC_SITE_URL=https://www.marosko.sk`, `NEXT_PUBLIC_GA_ID=<z Vercelu>`
 
 ## Premenné (Settings → Variables and Secrets, typ Secret)
