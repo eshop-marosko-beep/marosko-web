@@ -82,6 +82,19 @@ const CACHE_TAGS_BY_ACTION: Record<string, string> = {
   deleteTool: CATALOG_CACHE_TAG,
 };
 
+/** On Cloudflare the prerendered pages are static files, so a content change
+ * goes live with the next build. Start one right away through the Workers
+ * Builds deploy hook (secret DEPLOY_HOOK_URL); it takes about 5 minutes. */
+async function triggerRebuild(): Promise<void> {
+  const hook = process.env.DEPLOY_HOOK_URL;
+  if (!hook) return;
+  try {
+    await fetch(hook, { method: "POST", signal: AbortSignal.timeout(5000) });
+  } catch (error) {
+    console.error("Deploy hook failed:", error);
+  }
+}
+
 export async function POST(request: Request) {
   const action = await request
     .clone()
@@ -90,7 +103,10 @@ export async function POST(request: Request) {
     .catch(() => undefined);
   const response = await handlePost(request);
   const tag = action ? CACHE_TAGS_BY_ACTION[action] : undefined;
-  if (tag && response.ok) revalidateTag(tag, { expire: 0 });
+  if (tag && response.ok) {
+    revalidateTag(tag, { expire: 0 });
+    await triggerRebuild();
+  }
   return response;
 }
 

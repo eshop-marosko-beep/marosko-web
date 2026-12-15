@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/navigation";
 import { buildMetadata } from "@/lib/seo";
-import { getGuideVideo, guideLinkUrl, localized } from "@/lib/guidesCatalog";
+import { getGuideVideo, getGuideVideos, guideLinkUrl, localized } from "@/lib/guidesCatalog";
+import { routing } from "@/routing";
 import { buildSingleVideoObjectSchema, buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import ShareButtons from "@/components/ShareButtons";
@@ -14,10 +15,11 @@ import type { Metadata } from "next";
 // served from the CDN cache instead of rendered on every request.
 export const revalidate = 86400;
 
-// No pages are prerendered at build time; each one is rendered on its first
-// visit and then cached (empty list = ISR for every path).
+// Every video page is prerendered at build time and served as a static file.
+// Admin changes trigger a rebuild (see app/api/rental/admin/route.ts).
 export async function generateStaticParams() {
-  return [];
+  const videos = await getGuideVideos();
+  return routing.locales.flatMap((locale) => videos.map(({ slug }) => ({ locale, video: slug })));
 }
 
 export async function generateMetadata({

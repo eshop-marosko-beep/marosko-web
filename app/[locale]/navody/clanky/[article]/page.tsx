@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getGuideArticle } from "@/lib/guideArticles";
-import { articleBlocks, getCustomArticles, localized, type CustomArticle } from "@/lib/guidesCatalog";
+import { articleBlocks, getCustomArticles, getGuideArticleCards, localized, type CustomArticle } from "@/lib/guidesCatalog";
+import { routing } from "@/routing";
 import { buildBreadcrumbListSchema } from "@/lib/structuredData";
 import StructuredData from "@/components/StructuredData";
 import ShareButtons from "@/components/ShareButtons";
@@ -15,10 +16,12 @@ import type { Metadata } from "next";
 // served from the CDN cache instead of rendered on every request.
 export const revalidate = 86400;
 
-// No pages are prerendered at build time; each one is rendered on its first
-// visit and then cached (empty list = ISR for every path).
+// Every article (from code and from the admin panel) is prerendered at build
+// time and served as a static file. Admin changes trigger a rebuild (see the
+// deploy hook in app/api/rental/admin/route.ts).
 export async function generateStaticParams() {
-  return [];
+  const cards = await getGuideArticleCards();
+  return routing.locales.flatMap((locale) => cards.map(({ slug }) => ({ locale, article: slug })));
 }
 
 type GuideLink = { labelKey: string; href: string };
