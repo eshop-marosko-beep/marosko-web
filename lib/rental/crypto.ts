@@ -26,7 +26,18 @@ export function randomId(bytes = 12): string {
 
 const PBKDF2_ITERATIONS = 210_000;
 
+/** Cloudflare Workers' Web Crypto refuses PBKDF2 with more than 100 000
+ * iterations, and existing accounts were hashed with 210 000 on Vercel. Above
+ * that limit the same PBKDF2-SHA256 is computed in plain JS (@noble/hashes),
+ * so old and new hashes verify on both platforms. */
+const NATIVE_PBKDF2_MAX_ITERATIONS = 100_000;
+
 async function pbkdf2(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
+  if (iterations > NATIVE_PBKDF2_MAX_ITERATIONS) {
+    const { pbkdf2Async } = await import("@noble/hashes/pbkdf2.js");
+    const { sha256 } = await import("@noble/hashes/sha2.js");
+    return pbkdf2Async(sha256, encoder.encode(password), salt, { c: iterations, dkLen: 32 });
+  }
   const keyMaterial = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, [
     "deriveBits",
   ]);
