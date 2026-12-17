@@ -2455,6 +2455,18 @@
           "title": "User manual – Arbortech Turbo Plane",
           "description": "An instruction card for the Arbortech Turbo Plane planing disc with illustrations of assembly and safe use."
         },
+        "navodArbortechMiniCarver": {
+          "title": "User manual – Arbortech Mini Carver",
+          "description": "The official manual for the Arbortech Mini Carver (MINFG600) – fitting the attachments, safety and proper use."
+        },
+        "navodArbortechMiniCarverMg": {
+          "title": "User manual – Arbortech Mini Carver MG Trade",
+          "description": "The official manual for the Arbortech Mini Carver MG Trade (MINFG900) – assembly, safety and maintenance."
+        },
+        "navodArbortechMiniGrinder": {
+          "title": "User manual – Arbortech Mini Grinder",
+          "description": "The official manual for the Arbortech Mini Grinder (MINFG300) – fitting the accessories, safety and proper use."
+        },
         "katalogKirjes": {
           "title": "Kirjes catalogue",
           "description": "The Swedish Kirjes brand's product catalogue – a system for roughing out, sanding and polishing wood, including Orbi Cut."

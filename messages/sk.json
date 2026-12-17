@@ -2455,6 +2455,18 @@
           "title": "Návod na použitie – Arbortech Turbo Plane",
           "description": "Inštrukčná karta k hobľovaciemu kotúču Arbortech Turbo Plane s ilustráciami montáže a bezpečného používania."
         },
+        "navodArbortechMiniCarver": {
+          "title": "Návod na použitie – Arbortech Mini Carver",
+          "description": "Oficiálny manuál k mini frézke Arbortech Mini Carver (MINFG600) – montáž nástrojov, bezpečnosť a správne používanie. V angličtine."
+        },
+        "navodArbortechMiniCarverMg": {
+          "title": "Návod na použitie – Arbortech Mini Carver MG Trade",
+          "description": "Oficiálny manuál k mini frézke Arbortech Mini Carver MG Trade (MINFG900) – montáž, bezpečnosť a údržba. V angličtine."
+        },
+        "navodArbortechMiniGrinder": {
+          "title": "Návod na použitie – Arbortech Mini Grinder",
+          "description": "Oficiálny manuál k mini brúske Arbortech Mini Grinder (MINFG300) – montáž príslušenstva, bezpečnosť a správne používanie. V angličtine."
+        },
         "katalogKirjes": {
           "title": "Katalóg Kirjes",
           "description": "Produktový katalóg švédskej značky Kirjes – systém na hrubovanie, brúsenie a leštenie dreva vrátane Orbi Cut."

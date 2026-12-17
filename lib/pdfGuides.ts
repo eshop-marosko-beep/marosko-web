@@ -42,9 +42,27 @@ export const pdfGuides: PdfGuide[] = [
   },
   {
     slug: "navod-arbortech-turbo-plane",
-    fileUrl: "https://eshop.marosko.sk/files/dokumenty/turbo-plane-card-multilingual-010318-web-2.pdf",
+    fileUrl: "/pdfs/arbortech-turbo-plane-karta.pdf",
     fileSize: "0,5 MB",
     translationKey: "navodArbortechTurboPlane",
+  },
+  {
+    slug: "navod-arbortech-mini-carver",
+    fileUrl: "/pdfs/arbortech-mini-carver-manual-minfg600.pdf",
+    fileSize: "17,1 MB",
+    translationKey: "navodArbortechMiniCarver",
+  },
+  {
+    slug: "navod-arbortech-mini-carver-mg-trade",
+    fileUrl: "/pdfs/arbortech-mini-carver-mg-trade-manual-minfg900.pdf",
+    fileSize: "0,8 MB",
+    translationKey: "navodArbortechMiniCarverMg",
+  },
+  {
+    slug: "navod-arbortech-mini-grinder",
+    fileUrl: "/pdfs/arbortech-mini-grinder-manual-minfg300.pdf",
+    fileSize: "0,7 MB",
+    translationKey: "navodArbortechMiniGrinder",
   },
   {
     slug: "katalog-kirjes",

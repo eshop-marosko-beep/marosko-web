@@ -2455,6 +2455,18 @@
           "title": "Manual de utilizare – Arbortech Turbo Plane",
           "description": "Fișă de instrucțiuni pentru discul de rindeluit Arbortech Turbo Plane, cu ilustrații pentru montaj și utilizare sigură."
         },
+        "navodArbortechMiniCarver": {
+          "title": "Manual de utilizare – Arbortech Mini Carver",
+          "description": "Manualul oficial pentru Arbortech Mini Carver (MINFG600) – montarea accesoriilor, siguranță și utilizare corectă. În limba engleză."
+        },
+        "navodArbortechMiniCarverMg": {
+          "title": "Manual de utilizare – Arbortech Mini Carver MG Trade",
+          "description": "Manualul oficial pentru Arbortech Mini Carver MG Trade (MINFG900) – montaj, siguranță și întreținere. În limba engleză."
+        },
+        "navodArbortechMiniGrinder": {
+          "title": "Manual de utilizare – Arbortech Mini Grinder",
+          "description": "Manualul oficial pentru Arbortech Mini Grinder (MINFG300) – montarea accesoriilor, siguranță și utilizare corectă. În limba engleză."
+        },
         "katalogKirjes": {
           "title": "Catalog Kirjes",
           "description": "Catalogul de produse al mărcii suedeze Kirjes – sistem pentru degroșare, șlefuire și lustruire a lemnului, inclusiv Orbi Cut."
