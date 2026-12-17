@@ -23,8 +23,8 @@ export const pdfGuides: PdfGuide[] = [
   },
   {
     slug: "katalog-arbortech",
-    fileUrl: "https://eshop.marosko.sk/files/elektricke-naradie/arbortech-katalog.pdf",
-    fileSize: "2,2 MB",
+    fileUrl: "/pdfs/arbortech-katalog-2025-sk.pdf",
+    fileSize: "2,8 MB",
     translationKey: "katalogArbortech",
   },
   {
