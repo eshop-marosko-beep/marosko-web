@@ -1,6 +1,6 @@
 # marosko-web na Cloudflare Workers
 
-Vetva `cloudflare` beží na Cloudflare Workers cez adaptér OpenNext (`@opennextjs/cloudflare`).
+Web (vetva `main`) beží na Cloudflare Workers cez adaptér OpenNext (`@opennextjs/cloudflare`).
 
 ## Čo sa oproti Verceli zmenilo
 
@@ -12,7 +12,7 @@ Vetva `cloudflare` beží na Cloudflare Workers cez adaptér OpenNext (`@opennex
 
 ## Nasadenie (Workers & Pages → Create → Import a repository)
 
-- Repozitár: `eshop-marosko-beep/marosko-web`, vetva `cloudflare`
+- Repozitár: `eshop-marosko-beep/marosko-web`, vetva `main` (každý push do main sa nasadí sám)
 - Build command: `npx opennextjs-cloudflare build`
 - Deploy command: `npm run cf-deploy` (najprv obyčajný `wrangler deploy`, ktorý vytvorí KV úložiská, potom `opennextjs-cloudflare deploy`, ktorý naplní cache)
 - Build variables: `NEXT_PUBLIC_SITE_URL=https://www.marosko.sk`, `NEXT_PUBLIC_GA_ID=<z Vercelu>`
