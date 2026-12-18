@@ -2476,12 +2476,12 @@
           "description": "The South Korean Manpa brand's product catalogue – extension arms, milling heads and attachments for angle grinders."
         },
         "reklamacnyFormular": {
-          "title": "Complaint form",
-          "description": "Fill in this form when filing a complaint about goods purchased in our e-shop."
+          "title": "Contract withdrawal form",
+          "description": "Fill in and send us this form if you want to withdraw from the contract and return goods bought in our e-shop (annex 1 to the terms and conditions). In Slovak."
         },
         "reklamacnyProtokol": {
-          "title": "Complaint protocol",
-          "description": "Fill in this protocol if you'd like an item under warranty repaired instead of filing a complaint."
+          "title": "Complaint form – description of defects",
+          "description": "Describe the defect and send it with the item you are returning, or by e-mail. In Slovak."
         }
       }
     }

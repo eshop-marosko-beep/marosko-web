@@ -2476,12 +2476,12 @@
           "description": "Produktový katalog jihokorejské značky Manpa – prodlužovací ramena, frézovací hlavice a nástavce pro úhlové brusky."
         },
         "reklamacnyFormular": {
-          "title": "Formulář k reklamaci",
-          "description": "Vyplňte tento formulář při uplatňování reklamace zboží zakoupeného v našem e-shopu."
+          "title": "Formulář pro odstoupení od smlouvy",
+          "description": "Vyplňte a pošlete nám tento formulář, pokud chcete odstoupit od smlouvy a vrátit zboží zakoupené v našem e-shopu (příloha č. 1 obchodních podmínek). Ve slovenštině."
         },
         "reklamacnyProtokol": {
           "title": "Reklamační protokol",
-          "description": "Protokol k vyplnění v případě, že si přejete zboží v záruce opravit místo reklamace."
+          "description": "Popište v něm vadu zboží a pošlete ho spolu s reklamovaným zbožím nebo e-mailem. Ve slovenštině."
         }
       }
     }

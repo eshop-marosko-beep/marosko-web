@@ -79,14 +79,14 @@ export const pdfGuides: PdfGuide[] = [
   },
   {
     slug: "reklamacny-formular",
-    fileUrl: "https://eshop.marosko.sk/files/dokumenty/reklamacny-formular.pdf",
-    fileSize: "0,3 MB",
+    fileUrl: "/pdfs/formular-odstupenie-od-zmluvy.pdf",
+    fileSize: "0,03 MB",
     translationKey: "reklamacnyFormular",
   },
   {
     slug: "reklamacny-protokol",
-    fileUrl: "https://eshop.marosko.sk/files/dokumenty/reklamacny-protokol.pdf",
-    fileSize: "0,3 MB",
+    fileUrl: "/pdfs/reklamacny-protokol.pdf",
+    fileSize: "0,03 MB",
     translationKey: "reklamacnyProtokol",
   },
 ];
