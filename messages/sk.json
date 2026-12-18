@@ -2258,7 +2258,7 @@
         "title": "Ako vyrezať sochu motorovou pílou: postup krok za krokom",
         "cardDescription": "Od kmeňa cez hrubovanie motorovou pílou až po finálnu povrchovú úpravu – kompletný postup rýchlorezby v ôsmich krokoch.",
         "eyebrow": "Rezba motorovou pílou",
-        "intro": "Socha v životnej veľkosti nemusí vznikať podľa hlineného modelu – stačí kmeň, motorová píla a jednoduchý náčrt na papieri. Nasledujúci postup ukazuje, ako z guľatiny vzniká ženská postava od prvého rezu až po finálnu povrchovú úpravu, a to v priebehu jediného dňa. Ide o takzvanú rýchlorezbu (speedcarving) – disciplínu, pri ktorej sa socha dokončuje v presnom časovom limite, typicky ako verejná ukážka na sympóziu alebo festivale.",
+        "intro": "Socha v životnej veľkosti nemusí vznikať podľa hlineného modelu – stačí kmeň, motorová píla a jednoduchý náčrt na papieri. Nasledujúci postup ukazuje, ako z guľatiny vzniká ženská postava od prvého rezu až po finálnu povrchovú úpravu, a to v priebehu jediného dňa. Ide o takzvanú rýchlorezbu (speedcarving) – disciplínu, pri ktorej sa socha dokončuje v presnom časovom limite, typicky ako verejná ukážka na sympóziu alebo festivale. Bezpečnosť na prvom mieste: pri práci s motorovou pílou vždy používajte prilbu so štítom a chráničmi sluchu, ochranné nohavice a obuv proti prerezaniu a rukavice a pílu držte oboma rukami.",
         "steps": [
           {
             "title": "1. Príprava kmeňa",
@@ -2278,7 +2278,7 @@
           },
           {
             "title": "5. Detaily a carvingová lišta",
-            "body": "Od tejto chvíle nevyznačujeme len obrysy, ale aj polohu detailov – nosa, uší, brady, prstov. Na jemné tvarovanie sa oveľa lepšie hodí špeciálna carvingová (výtvarnícka) lišta namiesto bežnej vodiacej lišty: hrotom píly sa dostanete aj do ťažšie prístupných miest, viete viesť oblúkové rezy a vypracovať jemnejšie detaily tváre a končatín s nižším rizikom spätného vrhu.",
+            "body": "Od tejto chvíle nevyznačujeme len obrysy, ale aj polohu detailov – nosa, uší, brady, prstov. Na jemné tvarovanie sa oveľa lepšie hodí špeciálna carvingová (výtvarnícka) lišta namiesto bežnej vodiacej lišty: špičkou lišty sa dostanete aj do ťažšie prístupných miest, viete viesť oblúkové rezy a vypracovať jemnejšie detaily tváre a končatín s nižším rizikom spätného vrhu než s bežnou lištou. Špička lišty je však stále zónou spätného vrhu, preto pílu vždy pevne držte oboma rukami.",
             "relatedLinks": [
               {
                 "labelKey": "carvingoveListy",
@@ -2296,7 +2296,7 @@
           },
           {
             "title": "8. Brúsenie a povrchová úprava",
-            "body": "Na záver sa celý povrch prebrúsi brúsnymi kotúčmi a výsekmi a socha je pripravená na finálnu úpravu. Na jemné dobrúsenie detailov, ako sú tvár, prsty alebo ťažšie prístupné záhyby, sa oplatí siahnuť po frézkach a rašliach do priamej brúsky – dostanete sa nimi presne tam, kam sa väčší kotúč nezmestí. Povrchová úprava môže byť viacvrstvová: napríklad farebná medzivrstva (zriedená lazúra), ktorá sa po zaschnutí opäť prebrúsi, a až následne sa povrch upraví matným bezfarebným náterom.",
+            "body": "Na záver sa celý povrch prebrúsi brúsnymi kotúčmi a výsekmi a socha je pripravená na finálnu úpravu. Na jemné dobrúsenie detailov, ako sú tvár, prsty alebo ťažšie prístupné záhyby, sa oplatí siahnuť po frézkach a rašpliach do priamej brúsky – dostanete sa nimi presne tam, kam sa väčší kotúč nezmestí. Povrchová úprava môže byť viacvrstvová: napríklad farebná medzivrstva (zriedená lazúra), ktorá sa po zaschnutí opäť prebrúsi, a až následne sa povrch upraví matným bezfarebným náterom.",
             "relatedLinks": [
               {
                 "labelKey": "brusneVyseky",
@@ -2311,7 +2311,7 @@
         ],
         "contextBody": "Rezba motorovou pílou (chainsaw carving) je sochárska technika, pri ktorej socha vzniká priamo z kmeňa pomocou motorovej píly, uhlovej brúsky a dlát. Rýchlorezba (speedcarving) označuje zhotovenie diela v presnom časovom limite – typicky počas jedného dňa alebo niekoľkých hodín, často ako verejná ukážka. Na Slovensku má táto technika svoju tradíciu aj vďaka sochárovi Andrejovi Iršovi, ktorý je zároveň autorom odborných publikácií o rezbe motorovou pílou – jedna z nich dnes slúži ako akreditovaný výučbový materiál. Rovnakým postupom, aký opisuje tento návod, vznikajú záhradné plastiky, sochy v životnej veľkosti, figúry aj reliéfy pre verejné priestranstvá.",
         "contextLinkLabel": "Značka Andrej Irša – a-studio",
-        "closingBody": "Chystáte sa na vlastnú sochu? V ponuke nájdete carvingové lišty na detailnú prácu s motorovou pílou, brúsne výseky na finálne dobrúsenie aj frézky do priamej brúsky na jemné detaily. Ak si nie ste istí výberom, napíšte nám cez kontaktný formulár alebo nás nájdete na eshop.marosko.sk.",
+        "closingBody": "V ponuke nájdete carvingové lišty na detailnú prácu s motorovou pílou, brúsne výseky na finálne dobrúsenie aj frézky do priamej brúsky na jemné detaily. Ak si nie ste istí výberom, napíšte nám cez kontaktný formulár alebo nás nájdete na eshop.marosko.sk.",
         "closingLinks": [
           {
             "labelKey": "carvingoveListy",
